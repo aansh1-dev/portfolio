@@ -714,7 +714,16 @@
                     
                     <div class="flex flex-col justify-center space-y-12">
                         <div>
-                        <img src="Screenshot%202026-07-03%20145711.jpg" alt="Swiggy vs Zomato Audit Screenshots" class="w-full rounded-[2rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.02] transition-transform" onclick="openModal(this.src)">
+                            <p class="font-mono text-xs uppercase tracking-widest text-base/40 mb-4">University Path</p>
+                            <h5 class="text-3xl md:text-5xl font-serif mb-2">K.P.B. Hinduja College</h5>
+                            <p class="text-base/70 text-lg">Year 2 · Bachelor of Management Studies</p>
+                            <p class="text-base/50 text-sm mt-2 font-serif italic tracking-wide">8.10 CGPA — Year 1, Specializing in Marketing</p>
+                        </div>
+                        
+                        <div class="pt-12 border-t border-white/10">
+                            <p class="font-mono text-xs uppercase tracking-widest text-base/40 mb-2">ICSE Board Score</p>
+                            <p class="text-4xl font-serif">90%</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -876,7 +885,7 @@
                         </ul>
                     </div>
                     <div>
-                        <img src="assets/Screenshot%202026-07-03%20145711.jpg" alt="Swiggy vs Zomato Audit Screenshots" class="w-full rounded-[2rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.02] transition-transform" onclick="openModal(this.src)">
+                        <img src="Screenshot 2026-07-03 145711.jpg" alt="Swiggy vs Zomato Audit Screenshots" class="w-full rounded-[2rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.02] transition-transform" onclick="openModal(this.src)">
                     </div>
                 </div>
                 
@@ -979,11 +988,17 @@
             const modalImg = document.getElementById('modal-img');
             
             window.openModal = (src) => {
-                if (src.toLowerCase().endsWith('.pdf')) {
-                    window.open(encodeURI(src), '_blank');
+                let safeSrc = src;
+                try {
+                    safeSrc = encodeURI(decodeURI(src));
+                } catch (e) {
+                    safeSrc = encodeURI(src);
+                }
+                if (safeSrc.toLowerCase().endsWith('.pdf')) {
+                    window.open(safeSrc, '_blank');
                     return;
                 }
-                modalImg.src = encodeURI(src);
+                modalImg.src = safeSrc;
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 setTimeout(() => modal.classList.add('opacity-100'), 10);
