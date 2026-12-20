@@ -179,6 +179,21 @@
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #resume-sheet, #resume-sheet * { visibility: visible; }
+            #resume-sheet {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-ink selection:text-base">
@@ -216,7 +231,7 @@
 
                 <div class="mb-8 flex justify-center">
                     <span class="border border-ink/10 text-inkMuted px-4 py-1.5 rounded-full text-[10px] md:text-xs font-mono font-medium tracking-[0.2em] uppercase bg-transparent">
-                        18y / Undergrad, Year 2
+                        19y / Undergrad, Year 2
                     </span>
                 </div>
 
@@ -228,7 +243,7 @@
                     <a href="#projects" class="bg-ink text-base px-8 py-4 rounded-full text-xs font-mono font-bold transition-colors uppercase tracking-widest magnetic inline-block">
                         Explore Work
                     </a>
-                    <button type="button" onclick="openModal('https://i.postimg.cc/0Q24kYDD/Resume.png')" class="border border-ink/10 text-ink px-8 py-4 rounded-full text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-block cursor-pointer">
+                    <button type="button" onclick="toggleResumeModal()" class="border border-ink/10 text-ink px-8 py-4 rounded-full text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-block cursor-pointer">
                         Resume
                     </button>
                 </div>
@@ -757,9 +772,9 @@
                     <button onclick="copyEmail(this)" class="bg-ink text-base px-8 py-4 rounded-full text-xs font-mono font-bold uppercase tracking-widest magnetic inline-block">
                         aanshg2007@gmail.com
                     </button>
-                    <a href="https://i.postimg.cc/0Q24kYDD/Resume.png" target="_blank" rel="noopener noreferrer" class="border border-ink/10 text-ink px-8 py-4 rounded-full text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-block">
+                    <button type="button" onclick="toggleResumeModal()" class="border border-ink/10 text-ink px-8 py-4 rounded-full text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-block cursor-pointer">
                         Resume
-                    </a>
+                    </button>
                 </div>
             </div>
             <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 px-4 text-xs font-mono uppercase tracking-widest text-ink/40">
@@ -960,6 +975,166 @@
         </div>
     </div>
 
+    <!-- MODAL 4: RESUME (v4) -->
+    <div id="resume-modal-view" class="modal-overlay" onclick="if(event.target === this) toggleResumeModal()">
+        <div class="max-w-4xl mx-auto my-6 relative">
+            <!-- Top Action Bar -->
+            <div class="flex justify-end items-center gap-3 mb-4">
+                <button type="button" onclick="window.print()" class="bg-ink text-base px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest hover:opacity-90 transition-opacity cursor-pointer shadow-md">
+                    Print / Save PDF
+                </button>
+                <button type="button" onclick="toggleResumeModal()" class="w-11 h-11 bg-surface text-ink rounded-full flex items-center justify-center text-2xl hover:bg-ink hover:text-base transition-colors shadow-md cursor-pointer" aria-label="Close resume">×</button>
+            </div>
+
+            <!-- Resume Paper Sheet -->
+            <div id="resume-sheet" class="bg-white text-[#1A1A1A] rounded-[2rem] p-8 md:p-14 shadow-2xl border border-black/5 font-sans text-[13.5px] leading-relaxed">
+                <!-- Header -->
+                <header class="border-b-2 border-[#1A1A1A] pb-4 mb-6 text-center">
+                    <h2 class="text-2xl md:text-3xl font-bold tracking-[0.12em] uppercase text-[#1A1A1A] mb-2">Aansh Gupta</h2>
+                    <p class="text-xs md:text-[13px] text-[#444444] flex flex-wrap justify-center items-center gap-x-2 gap-y-1">
+                        <span>Dombivli, Maharashtra, India</span>
+                        <span>|</span>
+                        <a href="mailto:aanshg2007@gmail.com" class="hover:underline text-[#1A1A1A]">aanshg2007@gmail.com</a>
+                        <span>|</span>
+                        <a href="https://linkedin.com/in/aansh1" target="_blank" rel="noopener noreferrer" class="hover:underline text-[#1A1A1A]">linkedin.com/in/aansh1</a>
+                        <span>|</span>
+                        <a href="https://aansh1-dev.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="hover:underline text-[#1A1A1A]">aansh1-dev.github.io/portfolio/</a>
+                    </p>
+                </header>
+
+                <!-- Education -->
+                <section class="mb-6">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-3">Education</h3>
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                        <p class="font-bold text-[#1A1A1A]">K.P.B. Hinduja College of Commerce, Worli, Mumbai</p>
+                        <span class="text-xs font-medium text-[#555555]">Expected 2028</span>
+                    </div>
+                    <p class="italic text-[#333333] mb-1.5">Bachelor of Management Studies (BMS), Specialization: Marketing</p>
+                    <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
+                        <li>CGPA: 8.10 (Year 1) | MAH-CET: 97.6 percentile (Top 1.5% nationally) | ICSE Board: 85% aggregate</li>
+                        <li>Coursework: Principles of Marketing, Management Accounting, Business Statistics, Financial Statement Analysis</li>
+                    </ul>
+                </section>
+
+                <!-- Product & Business Projects -->
+                <section class="mb-6">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-3">Product &amp; Business Projects</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-bold text-[#1A1A1A] mb-1">
+                                Sales &amp; Profitability Dashboard <span class="font-normal text-[#555555]">| Power BI (Microsoft sample dataset) |</span>
+                                <a href="https://aansh-pwrbi.tiiny.site/" target="_blank" rel="noopener noreferrer" class="font-normal underline text-[#1A1A1A]">aansh-pwrbi.tiiny.site</a>
+                            </p>
+                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
+                                <li>Built an interactive dashboard tracking Rs 127M+ gross sales across products, customer segments and regions.</li>
+                                <li>Found one product (Paseo) drove about 44% of total sales and profit declined steadily from October to March, flagging dependency and margin risk.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-[#1A1A1A] mb-1">
+                                Pocket AI (YC W26): Product &amp; GTM Breakdown <span class="font-normal text-[#555555]">| Strategy Case Study</span>
+                            </p>
+                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
+                                <li>Analyzed Pocket's MagSafe AI recorder and its lifetime-core plus Pro pricing against software-only note-taking apps.</li>
+                                <li>Proposed 3 product upgrades (status display, pass-through charging, richer haptics) and 3 growth channels (university partnerships, industry packages, template marketplace).</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-[#1A1A1A] mb-1">
+                                Clawra: Legal-Incident Assistant <span class="font-normal text-[#555555]">| Web App Prototype |</span>
+                                <a href="https://aansh1-dev.github.io/law/" target="_blank" rel="noopener noreferrer" class="font-normal underline text-[#1A1A1A]">aansh1-dev.github.io/law/</a>
+                            </p>
+                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
+                                <li>Built and published a working prototype (HTML/CSS, AI-assisted) that guides users through police, cybercrime and workplace incidents with a step-by-step legal-rights workflow.</li>
+                                <li>Designed the user journey for high-stress situations around three core features: one-tap SOS mode, evidence vault, and lawyer directory.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-[#1A1A1A] mb-1">
+                                Mamaearth (Honasa Consumer): Post-IPO Turnaround <span class="font-normal text-[#555555]">| Brand Strategy Case Study</span>
+                            </p>
+                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
+                                <li>Diagnosed post-IPO decline across three drivers: diluted brand trust, SKU bloat, and rising CAC with weak repeat purchase.</li>
+                                <li>Proposed tail-SKU rationalization around hero products, QR-linked batch transparency, and shifting influencer spend toward retention.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-[#1A1A1A] mb-1">
+                                Swiggy vs Zomato: Checkout &amp; Pricing Transparency Audit <span class="font-normal text-[#555555]">| Product Analysis</span>
+                            </p>
+                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
+                                <li>Audited both checkout flows across 13 breakpoints, documenting with screenshots that platform, packaging and tax charges raised final order value 15 to 40% above listed menu prices.</li>
+                                <li>Found Swiggy ties coupon eligibility to cart conditions while Zomato shows savings earlier. Proposed 4 fixes: upfront payable estimate, coupon eligibility tag, fee breakdown preview, savings dashboard.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Experience & Leadership -->
+                <section class="mb-6">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-3">Experience &amp; Leadership</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                                <p class="font-bold text-[#1A1A1A]">Team Project, ITC Ltd. Business Case <span class="font-normal text-[#555555]">| K.P.B. Hinduja College</span></p>
+                                <span class="text-xs font-medium text-[#555555]">Feb 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 text-[#2A2A2A] mt-0.5">
+                                <li>Researched ITC's FMCG growth, diversification strategy and competitive positioning. Co-presented findings to 250+ students and faculty.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                                <p class="font-bold text-[#1A1A1A]">Team Project, Brand Communication Analysis <span class="font-normal text-[#555555]">| K.P.B. Hinduja College</span></p>
+                                <span class="text-xs font-medium text-[#555555]">Jan 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 text-[#2A2A2A] mt-0.5">
+                                <li>Evaluated messaging and audience targeting of leading consumer brands. Presented findings to 250+ students and faculty.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                                <p class="font-bold text-[#1A1A1A]">Event Volunteer, Execution &amp; Tech Departments <span class="font-normal text-[#555555]">| Tremor (college fest)</span></p>
+                                <span class="text-xs font-medium text-[#555555]">Mar 2026</span>
+                            </div>
+                            <ul class="list-disc pl-5 text-[#2A2A2A] mt-0.5">
+                                <li>Handled ground-level logistics for the Execution Department and created digital designs for the Tech Department.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skills -->
+                <section class="mb-6">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2.5">Skills</h3>
+                    <div class="space-y-1.5 text-[#2A2A2A]">
+                        <p><strong class="text-[#1A1A1A]">Product &amp; Strategy:</strong> Competitive benchmarking, product teardowns, pricing and checkout audits, MVP scoping, go-to-market analysis</p>
+                        <p><strong class="text-[#1A1A1A]">Tools:</strong> Power BI, Microsoft Excel, HTML/CSS (AI-assisted), GitHub, Claude, Gemini (research and prototyping workflows)</p>
+                    </div>
+                </section>
+
+                <!-- Certifications -->
+                <section>
+                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2.5">Certifications</h3>
+                    <ul class="list-disc pl-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 text-[#2A2A2A]">
+                        <li>Siemens Project Manager Job Simulation, Forage</li>
+                        <li>Product Management Job Simulation, Forage</li>
+                        <li>Google Digital Marketing Certificate</li>
+                        <li>Digital Marketing for CXOs, Simplilearn</li>
+                        <li>Critical Thinking in the AI Era, HP</li>
+                        <li>Gemini Certified University Student, Google</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
     <!-- Image Zoom Modal -->
     <div id="modal" class="fixed inset-0 z-[4000] bg-base/95 backdrop-blur-sm hidden items-center justify-center p-6 opacity-0 transition-opacity duration-300">
         <button id="modal-close" class="absolute top-8 right-8 w-16 h-16 bg-white text-ink rounded-full shadow-lg flex items-center justify-center text-3xl hover:scale-110 transition-transform">×</button>
@@ -1090,14 +1265,15 @@
             window.togglePocketProject = () => toggleOverlay('pocket-project-view');
             window.toggleSwiggyProject = () => toggleOverlay('swiggy-project-view');
             window.toggleMamaearthProject = () => toggleOverlay('mamaearth-project-view');
+            window.toggleResumeModal = () => toggleOverlay('resume-modal-view');
 
             // Close any open modal on Escape key
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
-                    if (modal.classList.contains('flex')) {
+                    if (modal && modal.classList.contains('flex')) {
                         closeModal();
                     }
-                    ['pocket-project-view', 'mamaearth-project-view', 'swiggy-project-view'].forEach((id) => {
+                    ['pocket-project-view', 'mamaearth-project-view', 'swiggy-project-view', 'resume-modal-view'].forEach((id) => {
                         const el = document.getElementById(id);
                         if (el && el.classList.contains('active')) {
                             el.classList.remove('active');
@@ -1107,35 +1283,25 @@
                 }
             });
 
-            // Email Copy Logic
-            window.copyEmail = function(btn) {
+            // Copy Email to Clipboard (iframe-safe)
+            window.copyEmail = (btn) => {
                 const email = 'aanshg2007@gmail.com';
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(email).catch(() => {});
-                } else {
-                    const tempInput = document.createElement('input');
-                    tempInput.value = email;
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
+                const originalText = btn.textContent;
+                const textarea = document.createElement('textarea');
+                textarea.value = email;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
                     document.execCommand('copy');
-                    document.body.removeChild(tempInput);
+                    btn.textContent = 'Copied!';
+                } catch (err) {
+                    btn.textContent = email;
                 }
-
-                const originalText = btn.innerText;
-                const prevBg = btn.style.backgroundColor;
-                const prevColor = btn.style.color;
-                const prevBorder = btn.style.borderColor;
-                
-                btn.innerText = 'Email Copied!';
-                btn.style.backgroundColor = '#10B981';
-                btn.style.color = '#FFFFFF';
-                btn.style.borderColor = '#10B981';
-                
+                document.body.removeChild(textarea);
                 setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.style.backgroundColor = prevBg;
-                    btn.style.color = prevColor;
-                    btn.style.borderColor = prevBorder;
+                    btn.textContent = originalText;
                 }, 2000);
             };
         });
