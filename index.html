@@ -3,19 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Aansh Gupta - BMS Student at Hinduja College focusing on Business Analysis and Automation.">
-    <title>Aansh Gupta — Portfolio</title>
-    
+    <meta name="description" content="Portfolio of Aansh Gupta — BMS (Marketing) undergrad at K.P.B. Hinduja College focusing on Product, Business Analysis, and AI Systems.">
+    <title>Aansh Gupta — Product, Business Analysis &amp; AI Systems</title>
+
+    <!-- Open Graph / Social Share Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aansh1-dev.github.io/portfolio/">
+    <meta property="og:title" content="Aansh Gupta — Product, Business Analysis & AI Systems">
+    <meta property="og:description" content="BMS (Marketing) undergrad at K.P.B. Hinduja College building no-code AI workflows, live product prototypes, Power BI dashboards, and structured business teardowns.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Aansh Gupta — Product, Business Analysis & AI Systems">
+    <meta name="twitter:description" content="Portfolio of working prototypes, AI lead pipelines, data dashboards, and product teardowns.">
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏆</text></svg>">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- GSAP for Animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    
-    <!-- Premium Fonts: Playfair Display (Serif) & Inter (Sans) -->
+
+    <!-- Premium Fonts: Playfair Display (Serif), Inter (Sans) & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,11 +39,11 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        base: '#F4F1ED',
+                        cream: '#F4F1ED',
                         surface: '#FFFFFF',
                         surfaceAlt: '#E8E5E1',
                         ink: '#1A1A1A',
-                        inkMuted: '#666666',
+                        inkMuted: '#555555',
                         accent: '#E63946',
                     },
                     boxShadow: {
@@ -51,9 +60,9 @@
     </script>
 
     <style>
-        body { 
-            background-color: #F4F1ED; 
-            color: #1A1A1A; 
+        body {
+            background-color: #F4F1ED;
+            color: #1A1A1A;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
@@ -65,25 +74,24 @@
 
         /* Fluid Typography */
         .fluid-hero {
-            font-size: clamp(3.5rem, 10vw, 9rem);
-            line-height: 0.9;
+            font-size: clamp(3.2rem, 9.5vw, 8.2rem);
+            line-height: 0.92;
             letter-spacing: -0.03em;
         }
 
         .fluid-h2 {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            line-height: 1.1;
+            font-size: clamp(2.1rem, 5vw, 4.25rem);
+            line-height: 1.08;
             letter-spacing: -0.02em;
         }
 
-        /* Base Card Styling (Bento Box look) */
+        /* Base Card Styling (Bento Box look — padding controlled per card via Tailwind) */
         .bento-card {
             background-color: #FFFFFF;
-            border-radius: 2.5rem;
-            padding: 3rem;
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease;
-            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.02);
-            border: 1px solid rgba(0,0,0,0.04);
+            border-radius: 2.25rem;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease;
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.025);
+            border: 1px solid rgba(0,0,0,0.045);
             position: relative;
             overflow: hidden;
             will-change: transform;
@@ -95,14 +103,14 @@
             inset: 0;
             background: radial-gradient(circle at top right, rgba(0,0,0,0.03) 0%, transparent 60%);
             opacity: 0;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.45s ease;
             pointer-events: none;
         }
 
         .bento-card.interactive:hover {
-            transform: translateY(-12px) scale(1.02);
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.12), 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-            border-color: rgba(0,0,0,0.1);
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.12), 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+            border-color: rgba(0,0,0,0.12);
             z-index: 10;
         }
 
@@ -110,15 +118,20 @@
             opacity: 1;
         }
 
+        .bento-card.interactive:focus-visible {
+            outline: 2px solid #1A1A1A;
+            outline-offset: 4px;
+        }
+
         /* Tag Styling */
         .tag {
             display: inline-flex;
             align-items: center;
-            padding: 0.5rem 1rem;
+            padding: 0.42rem 0.9rem;
             border-radius: 999px;
             border: 1px solid rgba(0,0,0,0.1);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             font-weight: 600;
@@ -133,9 +146,9 @@
         }
 
         /* GSAP Reveal Class */
-        .reveal { opacity: 0; transform: translateY(40px); }
+        .reveal { opacity: 1; transform: translateY(0); }
 
-        /* Custom minimal cursor */
+        /* Custom minimal cursor (desktop pointers only) */
         #cursor {
             position: fixed;
             width: 12px;
@@ -148,11 +161,14 @@
             transform: translate(-50%, -50%);
         }
         #cursor.hover-state {
-            width: 60px;
-            height: 60px;
+            width: 56px;
+            height: 56px;
             background: transparent;
             border: 1px solid #1A1A1A;
             backdrop-filter: blur(2px);
+        }
+        @media (hover: none) {
+            #cursor { display: none !important; }
         }
 
         /* Overlay Modal */
@@ -164,17 +180,20 @@
             z-index: 3000;
             overflow-y: auto;
             transform: translateY(100%);
-            transition: transform 0.6s cubic-bezier(0.8, 0, 0.2, 1);
-            padding: 2rem;
+            transition: transform 0.55s cubic-bezier(0.8, 0, 0.2, 1);
+            padding: 1.25rem;
+        }
+        @media (min-width: 768px) {
+            .modal-overlay { padding: 2rem; }
         }
         .modal-overlay.active { transform: translateY(0); }
 
         /* Floating Pill Nav */
         .pill-nav {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
         }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -226,442 +245,641 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-ink selection:text-base">
+<body class="antialiased selection:bg-ink selection:text-cream">
 
     <div id="cursor" class="hidden md:block"></div>
 
     <!-- Floating Navigation -->
-    <div class="fixed top-6 left-0 right-0 z-50 px-6 flex justify-center pointer-events-none">
-        <nav class="pill-nav rounded-full px-4 py-3 flex items-center gap-1 md:gap-2 pointer-events-auto overflow-x-auto max-w-full no-scrollbar">
-            <a href="#hero" class="text-ink font-serif text-xl font-bold italic tracking-tight hover:opacity-70 transition-opacity px-4 border-r border-black/10 magnetic inline-block shrink-0">Ag.</a>
-            
-            <div class="hidden md:flex items-center gap-1 px-2">
-                <a href="#about" class="text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic inline-block">Profile</a>
-                <a href="#projects" class="text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic inline-block">Work</a>
-                <a href="#experience" class="text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic inline-block">Exp</a>
-                <a href="#expertise" class="text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic inline-block">Value</a>
-                <a href="#education" class="text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic inline-block">Edu</a>
+    <div class="fixed top-5 left-0 right-0 z-50 px-4 md:px-6 flex justify-center pointer-events-none">
+        <nav class="pill-nav rounded-full px-3 md:px-4 py-2.5 flex items-center gap-1 md:gap-2 pointer-events-auto overflow-x-auto max-w-full no-scrollbar" aria-label="Primary navigation">
+            <a href="#hero" class="text-ink font-serif text-lg md:text-xl font-bold italic tracking-tight hover:opacity-70 transition-opacity px-3 md:px-4 border-r border-black/10 magnetic inline-block shrink-0">Ag.</a>
+
+            <div class="flex items-center gap-0.5 md:gap-1 px-1">
+                <a href="#about" class="hidden md:inline-block text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic">Profile</a>
+                <a href="#projects" class="text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-2.5 md:px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic inline-block shrink-0">Work</a>
+                <a href="#experience" class="text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-2.5 md:px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic inline-block shrink-0">Exp</a>
+                <a href="#expertise" class="hidden md:inline-block text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic">Value</a>
+                <a href="#education" class="hidden md:inline-block text-[10px] md:text-xs font-mono font-medium text-ink/70 hover:text-ink hover:bg-black/5 px-3 py-2 rounded-full transition-colors uppercase tracking-wider magnetic">Edu</a>
             </div>
 
-            <button onclick="copyEmail(this)" class="bg-ink text-base px-5 md:px-6 py-2.5 rounded-full text-[10px] md:text-xs font-mono font-medium transition-colors uppercase tracking-wider ml-1 md:ml-2 magnetic inline-block shrink-0">
+            <button type="button" onclick="copyEmail(this)" class="bg-ink text-cream px-4 md:px-6 py-2 rounded-full text-[10px] md:text-xs font-mono font-medium transition-colors uppercase tracking-wider ml-1 magnetic inline-block shrink-0 cursor-pointer">
                 Contact
             </button>
         </nav>
     </div>
 
-    <main class="pt-40 pb-20 px-4 md:px-8 max-w-[1400px] mx-auto space-y-8">
+    <main class="pt-28 md:pt-32 pb-16 px-4 md:px-8 max-w-[1320px] mx-auto space-y-6">
 
-        <!-- SECTION 1: HERO -->
-        <section id="hero" class="mb-32">
-            <div class="bento-card pt-32 pb-24 px-8 md:px-16 text-center flex flex-col items-center bg-surface">
-                
-                <h1 class="fluid-hero font-serif font-medium text-ink mb-6 text-balance">
+        <!-- SECTION 0: HERO -->
+        <section id="hero" class="mb-6 md:mb-10">
+            <div class="bento-card p-8 sm:p-12 md:px-16 md:pt-20 md:pb-16 text-center flex flex-col items-center bg-surface">
+
+                <h1 class="fluid-hero font-serif font-medium text-ink mb-5 text-balance">
                     Aansh <span class="italic text-inkMuted">Gupta</span>
                 </h1>
 
-                <div class="mb-8 flex justify-center">
-                    <span class="border border-ink/10 text-inkMuted px-4 py-1.5 rounded-full text-[10px] md:text-xs font-mono font-medium tracking-[0.2em] uppercase bg-transparent">
+                <div class="mb-6 flex justify-center">
+                    <span class="border border-ink/10 text-inkMuted px-4 py-1.5 rounded-full text-[10px] md:text-xs font-mono font-medium tracking-[0.18em] uppercase bg-transparent">
                         19y / Undergrad, Year 2
                     </span>
                 </div>
 
-                <p class="font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-ink/40 mb-12 max-w-2xl mx-auto leading-relaxed">
-                    BMS STUDENT · MARKETING &amp; AI · MUMBAI · OPEN TO INTERNSHIPS
+                <p class="font-mono text-[11px] md:text-xs uppercase tracking-[0.22em] text-ink/60 mb-9 max-w-2xl mx-auto leading-relaxed">
+                    PRODUCT · BUSINESS ANALYSIS · AI SYSTEMS
                 </p>
 
-                <div class="flex gap-4">
-                    <a href="#projects" class="bg-ink text-base px-8 py-4 rounded-full text-xs font-mono font-bold transition-colors uppercase tracking-widest magnetic inline-block">
+                <div class="flex flex-wrap justify-center items-center gap-3 md:gap-4">
+                    <a href="#projects" class="bg-ink text-cream px-7 md:px-8 py-3.5 rounded-full text-[11px] md:text-xs font-mono font-bold transition-colors uppercase tracking-widest magnetic inline-block">
                         Explore Work
                     </a>
-                    <button type="button" onclick="toggleResumeModal()" class="border border-ink/10 text-ink px-8 py-4 rounded-full text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-block cursor-pointer">
+                    <button type="button" onclick="toggleResumeModal()" class="border border-ink/15 text-ink px-7 md:px-8 py-3.5 rounded-full text-[11px] md:text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-block cursor-pointer">
                         Resume
                     </button>
+                    <a href="https://linkedin.com/in/aansh1" target="_blank" rel="noopener noreferrer" class="border border-ink/15 text-ink px-7 md:px-8 py-3.5 rounded-full text-[11px] md:text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-flex items-center gap-2">
+                        <span>LinkedIn</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 2: ABOUT GRID -->
-        <section id="about" class="grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
-            <div class="md:col-span-12 mb-4">
+        <!-- SECTION 1: THE PROFILE -->
+        <section id="about" class="pt-14 md:pt-20 reveal">
+            <div class="mb-5 px-2">
                 <span class="tag">01 / The Profile</span>
             </div>
-            
-            <div class="bento-card md:col-span-12 grid md:grid-cols-2 gap-16 bg-surfaceAlt border-none items-center">
-                <p class="text-xl md:text-3xl text-ink leading-relaxed font-serif">
-                    I am currently pursuing a Bachelor of Management Studies (BMS) at K.P.B. Hinduja College, with a strong interest in the intersection of business and technology. Beyond academics, I actively explore areas such as AI tools, automation, UI/UX design, app development, and digital productivity.
-                </p>
-                <div class="flex flex-col justify-center">
-                    <p class="text-lg md:text-xl text-inkMuted leading-relaxed">
-                        I enjoy learning how technology can be applied to solve problems, improve processes, and create better user experiences. I am committed to continuously developing my skills, gaining practical exposure, and connecting with individuals who share an interest in innovation.
+
+            <div class="bento-card p-7 sm:p-10 md:p-14 bg-surfaceAlt border-none">
+                <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
+                    <p class="md:col-span-7 text-xl sm:text-2xl md:text-[1.9rem] text-ink leading-snug font-serif">
+                        BMS student specializing in Marketing at K.P.B. Hinduja College, building toward Product and Business Analysis roles.
                     </p>
-                    
-                    <div class="mt-8 pt-8 border-t border-black/10 flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full bg-ink text-surface flex items-center justify-center shrink-0 shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <p class="md:col-span-5 text-base md:text-lg text-inkMuted leading-relaxed">
+                        I like learning by building directly — turning messy workflows into simple automations, breaking down real companies, and shipping working prototypes to test real user problems.
+                    </p>
+                </div>
+
+                <div class="mt-9 pt-8 border-t border-black/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-ink text-surface flex items-center justify-center shrink-0 shadow-sm">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                         </div>
                         <div>
-                            <p class="text-2xl font-serif text-ink leading-none mb-1.5">97.6 Percentile</p>
-                            <p class="font-mono text-[10px] md:text-xs uppercase tracking-widest text-inkMuted">MAH-CET • National Top 1.5%</p>
+                            <p class="text-2xl font-serif text-ink leading-none mb-1">97.6</p>
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted">MAH-CET · Top 1.5%</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-surface text-ink border border-black/10 flex items-center justify-center shrink-0">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-serif text-ink leading-none mb-1">8.10</p>
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted">BMS CGPA · Year 1</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-full bg-surface text-ink border border-black/10 flex items-center justify-center shrink-0">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-serif text-ink leading-none mb-1">04 Builds</p>
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted">Live Demos &amp; Systems</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 3: PROJECTS -->
-        <section id="projects" class="pt-32 reveal">
-            <div class="mb-12 px-2 flex justify-between items-end">
+        <!-- SECTION 2: SELECTED WORK (Re-tiered: Featured Builds + Teardowns & UI) -->
+        <section id="projects" class="pt-20 md:pt-24 reveal">
+            <div class="mb-8 px-2 flex flex-wrap justify-between items-end gap-4">
                 <div>
-                    <span class="tag mb-6">02 / Selected Work</span>
+                    <span class="tag mb-4">02 / Selected Work</span>
                     <h2 class="fluid-h2 font-serif tracking-tight">Selected Work.</h2>
                 </div>
-                <span class="tag filled hidden md:inline-flex mb-2">09 Projects</span>
+                <span class="tag filled mb-1">04 Builds · 04 Teardowns &amp; UI</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                <!-- Project 1: Automated AI B2B Lead Qualification Pipeline -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="toggleLeadPipelineProject()">
-                    <div class="flex justify-between items-start mb-12 relative z-20">
+            <!-- TIER 1: FEATURED BUILDS -->
+            <div class="mb-4 px-2 flex items-center gap-3">
+                <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/55 font-semibold">Featured Builds</p>
+                <div class="h-px bg-black/10 flex-1"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- 02.1: AI B2B Lead Qualification Pipeline -->
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none p-7 md:p-9" onclick="toggleLeadPipelineProject()" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); toggleLeadPipelineProject(); }">
+                    <div class="flex justify-between items-start mb-5 relative z-20">
                         <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">AI Systems</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        <span class="font-mono text-[11px] text-ink/45 uppercase tracking-widest">02.1</span>
+                    </div>
+
+                    <!-- Preview Visual: Make.com workflow (with graceful editorial fallback if host blocked) -->
+                    <div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-surface border border-black/5 mb-6 relative">
+                        <img src="https://i.postimg.cc/pdqTnrXC/Screenshot-2026-12-24-202239.png" alt="Make.com AI lead qualification scenario workflow" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden w-full h-full flex flex-col items-center justify-center p-5 bg-[#FAF8F5]">
+                            <div class="flex flex-wrap items-center justify-center gap-1.5 mb-3">
+                                <span class="px-2.5 py-1 rounded-full bg-ink text-cream font-mono text-[10px]">Tally</span>
+                                <span class="text-ink/40 font-mono text-xs">→</span>
+                                <span class="px-2.5 py-1 rounded-full bg-surfaceAlt text-ink font-mono text-[10px] border border-black/10">Make.com</span>
+                                <span class="text-ink/40 font-mono text-xs">→</span>
+                                <span class="px-2.5 py-1 rounded-full bg-surfaceAlt text-ink font-mono text-[10px] border border-black/10">Gemini API</span>
+                                <span class="text-ink/40 font-mono text-xs">→</span>
+                                <span class="px-2.5 py-1 rounded-full bg-accent/15 text-accent font-mono text-[10px] font-semibold">Hot Alert</span>
+                            </div>
+                            <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted">Automated Webhook Pipeline</p>
                         </div>
                     </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.1</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Automated AI B2B Lead Qualification Pipeline.</h3>
-                        <!-- Exact pointers from resume -->
-                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
-                            <li>An automated workflow (Tally to Make.com to Gemini to Google Sheets) that takes B2B demo requests and scores each lead Hot, Warm or Cold based on role and company size.</li>
-                            <li><strong class="font-semibold text-ink">Shows:</strong> ability to map a business process into automated steps and give an AI model clear instructions (prompt design).</li>
-                        </ul>
+
+                    <h3 class="text-2xl md:text-[1.9rem] font-serif leading-tight mb-3 group-hover:text-accent transition-colors duration-300">AI B2B Lead Qualification Pipeline.</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-inkMuted text-sm leading-relaxed group-hover:text-ink transition-colors duration-300 mb-6">
+                        <li>Automated workflow (Tally → Make.com → Gemini → Google Sheets) that captures B2B demo requests and scores each lead Hot, Warm, or Cold by role and company size.</li>
+                        <li><strong class="font-semibold text-ink">Shows:</strong> mapping a business process into automated steps with structured prompt design.</li>
+                    </ul>
+
+                    <div class="mt-auto pt-4 border-t border-black/10 flex items-center justify-between">
+                        <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-ink">Open Case Study</span>
+                        <div class="w-9 h-9 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300 group-hover:-rotate-45">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 2: Receipts -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="window.open('https://ghostreceipts.github.io/receipts', '_blank')">
-                    <div class="flex justify-between items-start mb-12 relative z-20">
+                <!-- 02.2: Receipts -->
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none p-7 md:p-9" onclick="window.open('https://ghostreceipts.github.io/receipts', '_blank', 'noopener,noreferrer')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); window.open('https://ghostreceipts.github.io/receipts', '_blank', 'noopener,noreferrer'); }">
+                    <div class="flex justify-between items-start mb-5 relative z-20">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Prototype</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 7h8"></path><path d="M8 11h8"></path><path d="M8 15h5"></path></svg>
+                        <span class="font-mono text-[11px] text-ink/45 uppercase tracking-widest">02.2</span>
+                    </div>
+
+                    <!-- Preview Visual: Minimal editorial scorecard UI preview -->
+                    <div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-[#FAF8F5] border border-black/5 mb-6 p-4 sm:p-5 flex flex-col justify-between transition-transform duration-500 group-hover:scale-[1.015]">
+                        <div class="flex items-center justify-between border-b border-dashed border-black/15 pb-2.5">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink font-semibold">Anonymous Scorecard</span>
+                            <span class="px-2 py-0.5 rounded-full bg-ink text-cream font-mono text-[9px] uppercase tracking-wider">No Login</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 my-auto py-2">
+                            <div class="rounded-xl bg-white border border-black/5 p-2.5 text-center">
+                                <p class="font-serif text-lg text-ink leading-none mb-1">5-Tap</p>
+                                <p class="font-mono text-[9px] uppercase text-inkMuted">Input Flow</p>
+                            </div>
+                            <div class="rounded-xl bg-white border border-black/5 p-2.5 text-center">
+                                <p class="font-serif text-lg text-ink leading-none mb-1">Pay</p>
+                                <p class="font-mono text-[9px] uppercase text-inkMuted">On-Time Signal</p>
+                            </div>
+                            <div class="rounded-xl bg-white border border-black/5 p-2.5 text-center">
+                                <p class="font-serif text-lg text-accent leading-none mb-1">Ghost</p>
+                                <p class="font-mono text-[9px] uppercase text-inkMuted">Alert Check</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between font-mono text-[9px] uppercase tracking-widest text-inkMuted border-t border-dashed border-black/15 pt-2">
+                            <span>Sample Data Prototype</span>
+                            <span>ghostreceipts.github.io</span>
                         </div>
                     </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.2</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Receipts.</h3>
-                        <!-- Exact pointers from resume -->
-                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
-                            <li>An anonymous scorecard site where applicants check which companies pay on time or ghost, using a 5-tap, no-login flow instead of free-text reviews. Live prototype on sample data.</li>
-                            <li><strong class="font-semibold text-ink">Shows:</strong> product thinking: spotting a user problem and designing for trust through anonymity and moderation rules.</li>
-                        </ul>
+
+                    <h3 class="text-2xl md:text-[1.9rem] font-serif leading-tight mb-3 group-hover:text-ink transition-colors duration-300">Receipts.</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-inkMuted text-sm leading-relaxed group-hover:text-ink transition-colors duration-300 mb-6">
+                        <li>An anonymous scorecard site where applicants check which companies pay on time or ghost, using a 5-tap, no-login flow instead of free-text reviews. Live prototype on sample data.</li>
+                        <li><strong class="font-semibold text-ink">Shows:</strong> spotting a user problem and designing for trust through anonymity and moderation rules.</li>
+                    </ul>
+
+                    <div class="mt-auto pt-4 border-t border-black/10 flex items-center justify-between">
+                        <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-ink">Live Prototype</span>
+                        <div class="w-9 h-9 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 3: Clawra -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="window.open('https://aansh1-dev.github.io/law/', '_blank')">
-                    <div class="flex justify-between items-start mb-12 relative z-20">
-                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Prototype</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <!-- 02.3: Clawra -->
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none p-7 md:p-9" onclick="window.open('https://aansh1-dev.github.io/law/', '_blank', 'noopener,noreferrer')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); window.open('https://aansh1-dev.github.io/law/', '_blank', 'noopener,noreferrer'); }">
+                    <div class="flex justify-between items-start mb-5 relative z-20">
+                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Prototype</span>
+                        <span class="font-mono text-[11px] text-ink/45 uppercase tracking-widest">02.3</span>
+                    </div>
+
+                    <!-- Preview Visual: Minimal editorial incident-flow UI preview -->
+                    <div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-ink text-cream border border-black/5 mb-6 p-4 sm:p-5 flex flex-col justify-between transition-transform duration-500 group-hover:scale-[1.015]">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-white/90 font-semibold">Legal-Incident Flow</span>
+                            <span class="px-2 py-0.5 rounded-full bg-accent text-white font-mono text-[9px] uppercase tracking-wider font-bold">1-Tap SOS</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 my-auto py-2">
+                            <div class="rounded-xl bg-white/10 p-2.5">
+                                <p class="font-mono text-[9px] uppercase text-white/60 mb-1">01</p>
+                                <p class="font-serif text-sm text-white leading-tight">Police Rights</p>
+                            </div>
+                            <div class="rounded-xl bg-white/10 p-2.5">
+                                <p class="font-mono text-[9px] uppercase text-white/60 mb-1">02</p>
+                                <p class="font-serif text-sm text-white leading-tight">Cybercrime</p>
+                            </div>
+                            <div class="rounded-xl bg-white/10 p-2.5">
+                                <p class="font-mono text-[9px] uppercase text-white/60 mb-1">03</p>
+                                <p class="font-serif text-sm text-white leading-tight">Workplace</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between font-mono text-[9px] uppercase tracking-widest text-white/60 border-t border-white/15 pt-2">
+                            <span>Evidence Vault · Lawyer Dir.</span>
+                            <span>Live Demo</span>
                         </div>
                     </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.3</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Clawra.</h3>
-                        <!-- Exact pointers from resume -->
-                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
-                            <li>A legal-incident assistant that guides users through police, cybercrime and workplace incidents with a step-by-step rights workflow, one-tap SOS, evidence vault and lawyer directory. App-style web prototype with a live demo.</li>
-                            <li><strong class="font-semibold text-ink">Shows:</strong> ability to turn a vague, high-stress problem into a clear user journey and decide which features matter most.</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <!-- Project 4: Power BI Dashboard -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="if(!event.target.closest('a')) openModal('https://i.postimg.cc/KvZDdG7T/Screenshot-2026-12-13-153223.png')">
-                    <div class="flex justify-between items-start mb-12 relative z-20">
-                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Data Analytics</span>
-                        
-                        <!-- Dual Icon Actions -->
-                        <div class="flex gap-2 md:gap-3">
-                            <a href="https://aansh-pwrbi.tiiny.site/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center hover:bg-ink hover:text-[#F4F1ED] transition-all duration-300 hover:scale-110 shadow-sm hover:shadow-md cursor-pointer group/btn" title="View PDF Report">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover/btn:rotate-45 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                            </a>
-                            <a href="https://www.mediafire.com/file/uhayemkw6xrch2c/Aansh_Power_BI.pbix/file" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center hover:bg-ink hover:text-[#F4F1ED] transition-all duration-300 hover:scale-110 shadow-sm hover:shadow-md cursor-pointer group/btn" title="Download .pbix">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover/btn:-translate-y-1 transition-transform"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                            </a>
+
+                    <h3 class="text-2xl md:text-[1.9rem] font-serif leading-tight mb-3 group-hover:text-ink transition-colors duration-300">Clawra.</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-inkMuted text-sm leading-relaxed group-hover:text-ink transition-colors duration-300 mb-6">
+                        <li>A legal-incident assistant guiding users through police, cybercrime, and workplace incidents with a step-by-step rights workflow, one-tap SOS, evidence vault, and lawyer directory.</li>
+                        <li><strong class="font-semibold text-ink">Shows:</strong> turning a vague, high-stress problem into a clear user journey and deciding which features matter most.</li>
+                    </ul>
+
+                    <div class="mt-auto pt-4 border-t border-black/10 flex items-center justify-between">
+                        <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-ink">Live Demo</span>
+                        <div class="w-9 h-9 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                         </div>
-                    </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.4</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Power BI Dashboard.</h3>
-                        <!-- Exact pointers from resume -->
-                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
-                            <li>An interactive dashboard tracking Rs 127M+ gross sales across products, customer segments and regions.</li>
-                            <li><strong class="font-semibold text-ink">Shows:</strong> ability to turn raw data into findings: one product (Paseo) drove about 44% of sales and profit declined from October to March.</li>
-                        </ul>
                     </div>
                 </div>
 
-                <!-- Project 5: Swiggy Audit -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="toggleSwiggyProject()">
-                    <div class="flex justify-between items-start mb-12 relative z-20">
-                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Pricing Audit</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <!-- 02.4: Power BI Dashboard -->
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none p-7 md:p-9" onclick="if(!event.target.closest('a')) openModal('https://i.postimg.cc/KvZDdG7T/Screenshot-2026-12-13-153223.png')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); openModal('https://i.postimg.cc/KvZDdG7T/Screenshot-2026-12-13-153223.png'); }">
+                    <div class="flex justify-between items-start mb-5 relative z-20">
+                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Data Analytics</span>
+                        <span class="font-mono text-[11px] text-ink/45 uppercase tracking-widest">02.4</span>
+                    </div>
+
+                    <!-- Preview Visual: Power BI screenshot (with graceful editorial fallback) -->
+                    <div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-surface border border-black/5 mb-6 relative">
+                        <img src="https://i.postimg.cc/KvZDdG7T/Screenshot-2026-12-13-153223.png" alt="Power BI Sales and Profitability Dashboard" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden w-full h-full flex flex-col justify-between p-5 bg-[#FAF8F5]">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-serif text-xl text-ink">Rs 127M+</span>
+                                <span class="font-mono text-[9px] uppercase tracking-widest text-inkMuted">Gross Sales</span>
+                            </div>
+                            <div class="flex items-end gap-2 h-16 my-auto">
+                                <div class="flex-1 bg-ink rounded-t-md h-[92%]"></div>
+                                <div class="flex-1 bg-ink/70 rounded-t-md h-[68%]"></div>
+                                <div class="flex-1 bg-ink/50 rounded-t-md h-[58%]"></div>
+                                <div class="flex-1 bg-ink/35 rounded-t-md h-[46%]"></div>
+                                <div class="flex-1 bg-accent/80 rounded-t-md h-[32%]"></div>
+                            </div>
+                            <p class="font-mono text-[9px] uppercase tracking-widest text-inkMuted">Paseo ~44% Share · Margin Dip Oct–Mar</p>
                         </div>
                     </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.5</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Swiggy vs Zomato Audit.</h3>
-                        <!-- Exact pointers from resume -->
-                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
-                            <li>Swiggy vs Zomato checkout audit (13 breakpoints, fees raised final price 15 to 40%).</li>
-                            <li><strong class="font-semibold text-ink">Shows:</strong> structured analysis of real companies: finding the problem, benchmarking, and proposing fixes.</li>
-                        </ul>
+
+                    <h3 class="text-2xl md:text-[1.9rem] font-serif leading-tight mb-3 group-hover:text-ink transition-colors duration-300">Power BI Dashboard.</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-inkMuted text-sm leading-relaxed group-hover:text-ink transition-colors duration-300 mb-6">
+                        <li>Interactive dashboard tracking Rs 127M+ gross sales across products, customer segments, and regions.</li>
+                        <li><strong class="font-semibold text-ink">Shows:</strong> turning raw data into findings — one product (Paseo) drove ~44% of sales and profit declined Oct–Mar.</li>
+                    </ul>
+
+                    <div class="mt-auto pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-ink">Zoom Preview</span>
+                        <div class="flex items-center gap-2">
+                            <a href="https://aansh-pwrbi.tiiny.site/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-ink/15 bg-surface text-[10px] font-mono font-semibold uppercase tracking-wider text-ink hover:bg-ink hover:text-cream transition-colors" title="Open PDF Report">PDF ↗</a>
+                            <a href="https://www.mediafire.com/file/uhayemkw6xrch2c/Aansh_Power_BI.pbix/file" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-ink/15 bg-surface text-[10px] font-mono font-semibold uppercase tracking-wider text-ink hover:bg-ink hover:text-cream transition-colors" title="Download .pbix File">.pbix ↓</a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 6: Pocket AI Case Study -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="togglePocketProject()">
-                    <div class="flex justify-between items-start mb-12 relative z-20">
-                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Strategy</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </div>
+
+            <!-- TIER 2: TEARDOWNS & UI DESIGN -->
+            <div class="mt-10 mb-4 px-2 flex items-center gap-3">
+                <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/55 font-semibold">Teardowns &amp; UI Design</p>
+                <div class="h-px bg-black/10 flex-1"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- 02.5: Swiggy vs Zomato Audit -->
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none p-7" onclick="toggleSwiggyProject()" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); toggleSwiggyProject(); }">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Pricing Audit</span>
+                        <span class="font-mono text-[11px] text-ink/45 uppercase tracking-widest">02.5</span>
+                    </div>
+
+                    <div class="grid sm:grid-cols-[1fr_140px] gap-4 items-center mb-5">
+                        <div>
+                            <h3 class="text-2xl font-serif mb-2 group-hover:text-accent transition-colors duration-300">Swiggy vs Zomato Audit.</h3>
+                            <p class="text-inkMuted text-sm leading-relaxed group-hover:text-ink transition-colors duration-300">
+                                Audited both checkout flows across <strong class="text-ink font-medium">13 breakpoints</strong>, showing fees raised final order value <strong class="text-ink font-medium">15–40%</strong> above menu prices.
+                            </p>
+                        </div>
+                        <div class="w-full sm:w-[140px] h-24 rounded-xl overflow-hidden bg-surfaceAlt border border-black/5 shrink-0">
+                            <img src="https://i.postimg.cc/zXJF9zw3/Screenshot-2026-12-13-153119.png" alt="Swiggy vs Zomato checkout audit preview" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#FAF8F5]">
+                                <span class="font-serif text-lg text-accent leading-none">+15–40%</span>
+                                <span class="font-mono text-[8px] uppercase tracking-wider text-inkMuted mt-1">13 Breakpoints</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.6</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Startup Breakdown YCW26.</h3>
-                        <!-- Exact pointers from resume -->
-                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
-                            <li>Pocket AI (YC W26) pricing and growth ideas.</li>
-                            <li><strong class="font-semibold text-ink">Shows:</strong> structured analysis of real companies: finding the problem, benchmarking, and proposing fixes.</li>
-                        </ul>
+
+                    <p class="text-xs text-inkMuted mb-5"><strong class="text-ink font-semibold">Takeaway:</strong> checkout friction mapping &amp; 4 concrete UX transparency fixes.</p>
+
+                    <div class="mt-auto pt-3 border-t border-black/10 flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">Open Audit Findings</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink/70 group-hover:translate-x-1 transition-transform" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </div>
                 </div>
 
-                <!-- Project 7: Mamaearth Case Study -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="toggleMamaearthProject()">
-                    <div class="flex justify-between items-start mb-12 relative z-20">
+                <!-- 02.6: Pocket AI (YC W26) -->
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none p-7" onclick="togglePocketProject()" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); togglePocketProject(); }">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Strategy</span>
+                        <span class="font-mono text-[11px] text-ink/45 uppercase tracking-widest">02.6</span>
+                    </div>
+
+                    <h3 class="text-2xl font-serif mb-2 group-hover:text-accent transition-colors duration-300">Pocket AI (YC W26).</h3>
+                    <p class="text-inkMuted text-sm leading-relaxed group-hover:text-ink transition-colors duration-300 mb-4">
+                        Analyzed Pocket’s MagSafe AI hardware and lifetime-core + Pro pricing against software-only note-taking apps, proposing <strong class="text-ink font-medium">3 product upgrades</strong> and <strong class="text-ink font-medium">3 growth channels</strong>.
+                    </p>
+                    <p class="text-xs text-inkMuted mb-5"><strong class="text-ink font-semibold">Takeaway:</strong> hardware-software differentiation &amp; pricing model teardown.</p>
+
+                    <div class="mt-auto pt-3 border-t border-black/10 flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">Open Case Study</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink/70 group-hover:translate-x-1 transition-transform" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </div>
+
+                <!-- 02.7: Mamaearth Turnaround -->
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none p-7" onclick="toggleMamaearthProject()" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); toggleMamaearthProject(); }">
+                    <div class="flex justify-between items-start mb-4">
                         <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Brand Strategy</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </div>
+                        <span class="font-mono text-[11px] text-ink/45 uppercase tracking-widest">02.7</span>
                     </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.7</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Mamaearth Turnaround.</h3>
-                        <!-- Exact pointers from resume -->
-                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
-                            <li>Mamaearth's post-IPO decline with a SKU and transparency fix.</li>
-                            <li><strong class="font-semibold text-ink">Shows:</strong> structured analysis of real companies: finding the problem, benchmarking, and proposing fixes.</li>
-                        </ul>
+
+                    <h3 class="text-2xl font-serif mb-2 group-hover:text-accent transition-colors duration-300">Mamaearth Turnaround.</h3>
+                    <p class="text-inkMuted text-sm leading-relaxed group-hover:text-ink transition-colors duration-300 mb-4">
+                        Diagnosed Honasa Consumer’s post-IPO decline across brand trust, SKU bloat, and rising CAC — proposing <strong class="text-ink font-medium">tail-SKU rationalization</strong> and <strong class="text-ink font-medium">QR batch transparency</strong>.
+                    </p>
+                    <p class="text-xs text-inkMuted mb-5"><strong class="text-ink font-semibold">Takeaway:</strong> turning root-cause symptoms into a retention-led recovery plan.</p>
+
+                    <div class="mt-auto pt-3 border-t border-black/10 flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">Open Case Study</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink/70 group-hover:translate-x-1 transition-transform" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </div>
                 </div>
 
-                <!-- Project 8: Wise Clone -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none view-btn min-h-[400px]" data-img="https://i.postimg.cc/qR51p9pZ/FIGMA.png">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
+                <!-- 02.8: Wise Clone Design -->
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none view-btn p-7" data-img="https://i.postimg.cc/qR51p9pZ/FIGMA.png" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); openModal('https://i.postimg.cc/qR51p9pZ/FIGMA.png'); }">
+                    <div class="flex justify-between items-start mb-4">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">UI Prototype</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <span class="font-mono text-[11px] text-ink/45 uppercase tracking-widest">02.8</span>
+                    </div>
+
+                    <div class="grid sm:grid-cols-[1fr_140px] gap-4 items-center mb-5">
+                        <div>
+                            <h3 class="text-2xl font-serif mb-2 group-hover:text-ink transition-colors duration-300">Wise Clone Design.</h3>
+                            <p class="text-inkMuted text-sm leading-relaxed group-hover:text-ink transition-colors duration-300">
+                                Designed a 3-screen banking onboarding flow (login, account creation, OTP verification) focused on fast, low-friction sign-up.
+                            </p>
+                        </div>
+                        <div class="w-full sm:w-[140px] h-24 rounded-xl overflow-hidden bg-surfaceAlt border border-black/5 shrink-0">
+                            <img src="https://i.postimg.cc/qR51p9pZ/FIGMA.png" alt="Wise clone 3-screen Figma onboarding prototype" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full flex items-center justify-center gap-1.5 p-2 bg-[#FAF8F5]">
+                                <div class="w-8 h-14 rounded-md border border-black/15 bg-white"></div>
+                                <div class="w-8 h-14 rounded-md border border-black/15 bg-ink"></div>
+                                <div class="w-8 h-14 rounded-md border border-black/15 bg-white"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.8</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Wise Clone Design.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">Designed a 3-screen onboarding flow for a banking app (Wise-inspired) — login, account creation, and OTP verification — focused on a fast, minimal-friction sign-up experience.</p>
+
+                    <p class="text-xs text-inkMuted mb-5"><strong class="text-ink font-semibold">Takeaway:</strong> clean mobile hierarchy &amp; frictionless onboarding UX.</p>
+
+                    <div class="mt-auto pt-3 border-t border-black/10 flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider font-semibold text-ink">Zoom Prototype</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink/70" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </div>
                 </div>
 
-                <!-- Project 9: Interactive Portfolio -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none md:col-span-2 min-h-[300px]" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                    <div class="flex justify-between items-start mb-12 relative z-20">
-                        <span class="tag bg-surface border-none transition-colors duration-300 group-hover:bg-ink group-hover:text-[#F4F1ED]">Prompt Engineering</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        </div>
-                    </div>
-                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.9</p>
-                        <h3 class="text-4xl font-serif mb-4 transition-colors duration-300 group-hover:text-ink">Interactive Portfolio.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink max-w-3xl">Designed and built this site through iterative AI-assisted development — refining structure, layout, and content through repeated prompting to reach a deployed, responsive final product.</p>
-                    </div>
-                </div>
+            </div>
 
+            <!-- Subtle Colophon Note (replaces oversized self-referential banner) -->
+            <div class="mt-5 px-6 py-4 rounded-2xl bg-surfaceAlt/70 border border-black/5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-inkMuted">
+                <span><strong class="font-mono uppercase tracking-wider text-ink mr-2">02.9 / This Portfolio</strong> Designed and iterated via AI-assisted prototyping (HTML, Tailwind CSS, GSAP) on GitHub Pages.</span>
+                <a href="#hero" class="font-mono text-[10px] uppercase tracking-widest text-ink font-semibold hover:underline shrink-0">Back to top ↑</a>
             </div>
         </section>
 
-        <!-- SECTION 5: VALUE PROPOSITION -->
-        <section id="expertise" class="pt-32">
-            <div class="mb-12 px-2">
-                <span class="tag mb-6">04 / What I Do</span>
+        <!-- SECTION 3: EXPERIENCE & LEADERSHIP (NEW — fixes broken #experience nav link) -->
+        <section id="experience" class="pt-20 md:pt-24 reveal">
+            <div class="mb-8 px-2 flex flex-wrap justify-between items-end gap-4">
+                <div>
+                    <span class="tag mb-4">03 / Experience &amp; Leadership</span>
+                    <h2 class="fluid-h2 font-serif">Campus &amp; Leadership.</h2>
+                </div>
+                <span class="tag mb-1">2026</span>
+            </div>
+
+            <div class="bento-card p-0 bg-surface border border-black/5 overflow-hidden">
+                <div class="divide-y divide-black/5">
+
+                    <div class="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-3 md:gap-8 p-6 md:px-10 md:py-8 hover:bg-black/[0.015] transition-colors">
+                        <div class="font-mono text-xs uppercase tracking-widest text-inkMuted md:pt-1">Mar 2026</div>
+                        <div>
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1.5">
+                                <h3 class="text-xl md:text-2xl font-serif text-ink">Event Volunteer, Execution &amp; Tech</h3>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted">Tremor (College Fest)</span>
+                            </div>
+                            <p class="text-sm md:text-base text-inkMuted leading-relaxed">
+                                Handled ground-level logistics for the Execution Department and created digital designs for the Tech Department.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-3 md:gap-8 p-6 md:px-10 md:py-8 hover:bg-black/[0.015] transition-colors">
+                        <div class="font-mono text-xs uppercase tracking-widest text-inkMuted md:pt-1">Feb 2026</div>
+                        <div>
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1.5">
+                                <h3 class="text-xl md:text-2xl font-serif text-ink">ITC Ltd. Business Case</h3>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted">Team Project · K.P.B. Hinduja College</span>
+                            </div>
+                            <p class="text-sm md:text-base text-inkMuted leading-relaxed">
+                                Researched ITC’s FMCG growth, diversification, and competitive positioning. Co-presented findings to <strong class="text-ink font-medium">250+ students and faculty</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-3 md:gap-8 p-6 md:px-10 md:py-8 hover:bg-black/[0.015] transition-colors">
+                        <div class="font-mono text-xs uppercase tracking-widest text-inkMuted md:pt-1">Jan 2026</div>
+                        <div>
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1.5">
+                                <h3 class="text-xl md:text-2xl font-serif text-ink">Brand Communication Analysis</h3>
+                                <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted">Team Project · K.P.B. Hinduja College</span>
+                            </div>
+                            <p class="text-sm md:text-base text-inkMuted leading-relaxed">
+                                Evaluated messaging and audience targeting of leading consumer brands. Presented findings to <strong class="text-ink font-medium">250+ students and faculty</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: VALUE PROPOSITION (Updated to match current work) -->
+        <section id="expertise" class="pt-20 md:pt-24 reveal">
+            <div class="mb-8 px-2">
+                <span class="tag mb-4">04 / What I Do</span>
                 <h2 class="fluid-h2 font-serif">How I can add value.</h2>
             </div>
-            
+
             <div class="bento-card p-0 bg-surface overflow-hidden border border-black/5">
                 <div class="flex flex-col">
-                    
-                    <div class="hidden md:grid grid-cols-[1fr_1.5fr] gap-8 p-6 md:px-10 md:py-6 border-b border-black/10 bg-surfaceAlt/50">
-                        <div class="font-mono text-xs uppercase tracking-widest text-ink/60 font-bold">Value Area</div>
-                        <div class="font-mono text-xs uppercase tracking-widest text-ink/60 font-bold">Evidence</div>
+
+                    <div class="hidden md:grid grid-cols-[1fr_1.5fr] gap-8 px-10 py-5 border-b border-black/15 bg-surfaceAlt">
+                        <div class="font-mono text-xs uppercase tracking-widest text-ink font-bold">Value Area</div>
+                        <div class="font-mono text-xs uppercase tracking-widest text-ink font-bold">Proof of Work</div>
                     </div>
-                    
-                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-8 border-b border-black/5 hover:bg-black/[0.02] transition-colors duration-300">
-                        <div class="text-xl font-serif text-ink group-hover:translate-x-2 transition-transform duration-300">Research-driven business analysis</div>
-                        <div class="text-ink/80 text-sm md:text-base leading-relaxed flex items-start gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mt-1">Evidence:</span>
-                            <span class="font-medium text-ink">ITC case study, Swiggy vs Zomato audit, Brand Communication project</span>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-6 border-b border-black/5 hover:bg-black/[0.02] transition-colors">
+                        <div class="text-lg md:text-xl font-serif text-ink group-hover:translate-x-1 transition-transform">AI workflow automation &amp; systems thinking</div>
+                        <div class="text-ink/80 text-sm md:text-base leading-relaxed">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mr-2">Proof:</span>
+                            <span class="font-medium text-ink">AI B2B Lead Qualification Pipeline (Tally → Make.com → Gemini API → Google Sheets → Gmail alerts)</span>
                         </div>
                     </div>
-                    
-                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-8 border-b border-black/5 hover:bg-black/[0.02] transition-colors duration-300">
-                        <div class="text-xl font-serif text-ink group-hover:translate-x-2 transition-transform duration-300">Competitive benchmarking and comparative analysis</div>
-                        <div class="text-ink/80 text-sm md:text-base leading-relaxed flex items-start gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mt-1">Evidence:</span>
-                            <span class="font-medium text-ink">Swiggy vs Zomato audit and comparative evaluation of customer experience and pricing strategies</span>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-6 border-b border-black/5 hover:bg-black/[0.02] transition-colors">
+                        <div class="text-lg md:text-xl font-serif text-ink group-hover:translate-x-1 transition-transform">0-to-1 product prototyping &amp; MVP scoping</div>
+                        <div class="text-ink/80 text-sm md:text-base leading-relaxed">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mr-2">Proof:</span>
+                            <span class="font-medium text-ink">Receipts (5-tap anonymous scorecards) &amp; Clawra (SOS, evidence vault &amp; legal-rights workflow)</span>
                         </div>
                     </div>
-                    
-                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-8 border-b border-black/5 hover:bg-black/[0.02] transition-colors duration-300">
-                        <div class="text-xl font-serif text-ink group-hover:translate-x-2 transition-transform duration-300">Translating research into structured insights</div>
-                        <div class="text-ink/80 text-sm md:text-base leading-relaxed flex items-start gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mt-1">Evidence:</span>
-                            <span class="font-medium text-ink">Academic presentations, business case findings, and product audit observations</span>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-6 border-b border-black/5 hover:bg-black/[0.02] transition-colors">
+                        <div class="text-lg md:text-xl font-serif text-ink group-hover:translate-x-1 transition-transform">Data analytics &amp; business intelligence</div>
+                        <div class="text-ink/80 text-sm md:text-base leading-relaxed">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mr-2">Proof:</span>
+                            <span class="font-medium text-ink">Power BI Sales &amp; Profitability Dashboard (Rs 127M+ gross sales, flagged 44% Paseo dependency &amp; Oct–Mar dip)</span>
                         </div>
                     </div>
-                    
-                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-8 border-b border-black/5 hover:bg-black/[0.02] transition-colors duration-300">
-                        <div class="text-xl font-serif text-ink group-hover:translate-x-2 transition-transform duration-300">Communicating ideas clearly to large audiences</div>
-                        <div class="text-ink/80 text-sm md:text-base leading-relaxed flex items-start gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mt-1">Evidence:</span>
-                            <span class="font-medium text-ink">Presented projects and findings to a combined audience of 250+ students and faculty</span>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-6 border-b border-black/5 hover:bg-black/[0.02] transition-colors">
+                        <div class="text-lg md:text-xl font-serif text-ink group-hover:translate-x-1 transition-transform">Pricing audits &amp; competitive benchmarking</div>
+                        <div class="text-ink/80 text-sm md:text-base leading-relaxed">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mr-2">Proof:</span>
+                            <span class="font-medium text-ink">Swiggy vs Zomato checkout audit (13 breakpoints, 15–40% fee gap, 4 proposed UX fixes)</span>
                         </div>
                     </div>
-                    
-                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-8 border-b border-black/5 hover:bg-black/[0.02] transition-colors duration-300">
-                        <div class="text-xl font-serif text-ink group-hover:translate-x-2 transition-transform duration-300">Team collaboration and project execution</div>
-                        <div class="text-ink/80 text-sm md:text-base leading-relaxed flex items-start gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mt-1">Evidence:</span>
-                            <span class="font-medium text-ink">Multiple academic group projects and cross-functional teamwork during presentations</span>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-6 border-b border-black/5 hover:bg-black/[0.02] transition-colors">
+                        <div class="text-lg md:text-xl font-serif text-ink group-hover:translate-x-1 transition-transform">Startup &amp; brand strategy teardowns</div>
+                        <div class="text-ink/80 text-sm md:text-base leading-relaxed">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mr-2">Proof:</span>
+                            <span class="font-medium text-ink">Pocket AI (YC W26) hardware/GTM breakdown &amp; Mamaearth post-IPO SKU and trust turnaround</span>
                         </div>
                     </div>
-                    
-                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-8 border-b border-black/5 hover:bg-black/[0.02] transition-colors duration-300">
-                        <div class="text-xl font-serif text-ink group-hover:translate-x-2 transition-transform duration-300">Event operations and logistics support</div>
-                        <div class="text-ink/80 text-sm md:text-base leading-relaxed flex items-start gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mt-1">Evidence:</span>
-                            <span class="font-medium text-ink">Tremor college fest — Execution Department responsibilities and coordination</span>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-6 border-b border-black/5 hover:bg-black/[0.02] transition-colors">
+                        <div class="text-lg md:text-xl font-serif text-ink group-hover:translate-x-1 transition-transform">Stakeholder communication &amp; pitching</div>
+                        <div class="text-ink/80 text-sm md:text-base leading-relaxed">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mr-2">Proof:</span>
+                            <span class="font-medium text-ink">Co-presented ITC Ltd. Business Case &amp; Brand Communication Analysis to 250+ students and faculty</span>
                         </div>
                     </div>
-                    
-                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-8 border-b border-black/5 hover:bg-black/[0.02] transition-colors duration-300">
-                        <div class="text-xl font-serif text-ink group-hover:translate-x-2 transition-transform duration-300">Customer experience and pricing analysis</div>
-                        <div class="text-ink/80 text-sm md:text-base leading-relaxed flex items-start gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mt-1">Evidence:</span>
-                            <span class="font-medium text-ink">Swiggy vs Zomato pricing transparency and checkout experience audit</span>
+
+                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-6 hover:bg-black/[0.02] transition-colors">
+                        <div class="text-lg md:text-xl font-serif text-ink group-hover:translate-x-1 transition-transform">UI/UX flows &amp; cross-functional execution</div>
+                        <div class="text-ink/80 text-sm md:text-base leading-relaxed">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mr-2">Proof:</span>
+                            <span class="font-medium text-ink">Wise Clone 3-screen banking flow, Clawra UI &amp; Tremor fest Execution/Tech volunteering</span>
                         </div>
                     </div>
-                    
-                    <div class="group grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2 md:gap-8 p-6 md:px-10 md:py-8 hover:bg-black/[0.02] transition-colors duration-300">
-                        <div class="text-xl font-serif text-ink group-hover:translate-x-2 transition-transform duration-300">Brand communication &amp; positioning analysis</div>
-                        <div class="text-ink/80 text-sm md:text-base leading-relaxed flex items-start gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-widest text-ink/40 font-bold md:hidden mt-1">Evidence:</span>
-                            <span class="font-medium text-ink">Effective Communication project on brand communication strategies and market positioning</span>
-                        </div>
-                    </div>
-                    
+
                 </div>
             </div>
         </section>
 
-        <!-- SECTION 6: TOOLS & AI -->
-        <section id="tools" class="pt-32 reveal">
-            <div class="mb-12 px-2">
-                <span class="tag mb-6">05 / Toolkit</span>
-                <h2 class="fluid-h2 font-serif">Tools &amp; AI I Use Personally.</h2>
+        <!-- SECTION 5: TOOLKIT -->
+        <section id="tools" class="pt-20 md:pt-24 reveal">
+            <div class="mb-8 px-2">
+                <span class="tag mb-4">05 / Toolkit</span>
+                <h2 class="fluid-h2 font-serif">Tools &amp; AI Stack.</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- AI -->
-                <div class="bento-card p-8 flex flex-col bg-surfaceAlt border-none group hover:bg-surface transition-colors">
-                    <div class="mb-12">
-                        <div class="w-12 h-12 rounded-full bg-ink text-base flex items-center justify-center mb-6">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 12 2.1 7.1"></path><path d="M12 12l9.9 4.9"></path></svg>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+                <!-- Automation & AI -->
+                <div class="bento-card p-7 flex flex-col bg-surfaceAlt border-none group hover:bg-surface transition-colors">
+                    <div class="mb-8">
+                        <div class="w-11 h-11 rounded-full bg-ink text-cream flex items-center justify-center mb-5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 12 2.1 7.1"></path><path d="M12 12l9.9 4.9"></path></svg>
                         </div>
-                        <h4 class="text-2xl font-serif">AI-Assisted Workflows</h4>
+                        <h4 class="text-xl font-serif">Automation &amp; AI</h4>
                     </div>
-                    <div class="mt-auto space-y-6">
+                    <div class="mt-auto space-y-4">
                         <div>
-                            <p class="font-bold text-sm uppercase tracking-wider mb-1">Gemini / Claude</p>
-                            <p class="text-sm text-inkMuted">Research synthesis, content structuring, and logic mapping.</p>
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1">Make.com / Gemini API</p>
+                            <p class="text-sm text-inkMuted">No-code webhook pipelines, JSON routing, and prompt design.</p>
                         </div>
                         <div>
-                            <p class="font-bold text-sm uppercase tracking-wider mb-1">ChatGPT</p>
-                            <p class="text-sm text-inkMuted">Ideation support, copy drafting, and rapid prototyping.</p>
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1">Claude / ChatGPT</p>
+                            <p class="text-sm text-inkMuted">Research synthesis, case structuring, and rapid prototyping.</p>
                         </div>
-                        <p class="text-[10px] italic text-ink/40 font-serif pt-4 border-t border-black/5">"Used as tools, not shortcuts."</p>
+                    </div>
+                </div>
+
+                <!-- Data & Ops -->
+                <div class="bento-card p-7 flex flex-col bg-surface border-none group hover:bg-surfaceAlt transition-colors">
+                    <div class="mb-8">
+                        <div class="w-11 h-11 rounded-full bg-black/5 text-ink flex items-center justify-center mb-5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-serif">Data &amp; Operations</h4>
+                    </div>
+                    <div class="mt-auto space-y-4">
+                        <div>
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1">Power BI / MS Excel</p>
+                            <p class="text-sm text-inkMuted">Dashboards, margin analysis, and KPI tracking.</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1">Tally / Google Sheets</p>
+                            <p class="text-sm text-inkMuted">Inbound lead capture, structured trackers, and Notion docs.</p>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Design -->
-                <div class="bento-card p-8 flex flex-col group hover:bg-surfaceAlt border-none transition-colors">
-                    <div class="mb-12">
-                        <div class="w-12 h-12 rounded-full bg-black/5 text-ink flex items-center justify-center mb-6 group-hover:bg-surface transition-colors">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                <div class="bento-card p-7 flex flex-col bg-surface border-none group hover:bg-surfaceAlt transition-colors">
+                    <div class="mb-8">
+                        <div class="w-11 h-11 rounded-full bg-black/5 text-ink flex items-center justify-center mb-5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
                         </div>
-                        <h4 class="text-2xl font-serif">Design &amp; Content</h4>
+                        <h4 class="text-xl font-serif">Design &amp; Content</h4>
                     </div>
-                    <div class="mt-auto space-y-6">
+                    <div class="mt-auto space-y-4">
                         <div>
-                            <p class="font-bold text-sm uppercase tracking-wider mb-1">Canva / Figma</p>
-                            <p class="text-sm text-inkMuted">Visual assets, wireframes, and presentation layouts.</p>
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1">Figma / Canva</p>
+                            <p class="text-sm text-inkMuted">UI wireframes, onboarding flows, and visual assets.</p>
                         </div>
                         <div>
-                            <p class="font-bold text-sm uppercase tracking-wider mb-1">CapCut</p>
-                            <p class="text-sm text-inkMuted">Video editing for high-engagement reels and motion concepts.</p>
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1">CapCut</p>
+                            <p class="text-sm text-inkMuted">Short-form editing and product concept reels.</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Build -->
-                <div class="bento-card p-8 flex flex-col group hover:bg-surfaceAlt border-none transition-colors">
-                    <div class="mb-12">
-                        <div class="w-12 h-12 rounded-full bg-black/5 text-ink flex items-center justify-center mb-6 group-hover:bg-surface transition-colors">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                <div class="bento-card p-7 flex flex-col bg-surfaceAlt border-none group hover:bg-surface transition-colors">
+                    <div class="mb-8">
+                        <div class="w-11 h-11 rounded-full bg-black/5 text-ink flex items-center justify-center mb-5">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                         </div>
-                        <h4 class="text-2xl font-serif">Web &amp; Build</h4>
+                        <h4 class="text-xl font-serif">Web &amp; Prototyping</h4>
                     </div>
-                    <div class="mt-auto space-y-6">
+                    <div class="mt-auto space-y-4">
                         <div>
-                            <p class="font-bold text-sm uppercase tracking-wider mb-1">HTML/CSS Vibe Coding</p>
-                            <p class="text-sm text-inkMuted">Refining layouts and code composition via prompts.</p>
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1">HTML / CSS / AI-Assisted</p>
+                            <p class="text-sm text-inkMuted">Building and refining interactive browser prototypes.</p>
                         </div>
                         <div>
-                            <p class="font-bold text-sm uppercase tracking-wider mb-1">GitHub</p>
-                            <p class="text-sm text-inkMuted">Project hosting and basic version control management.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Data -->
-                <div class="bento-card p-8 flex flex-col bg-surfaceAlt border-none group hover:bg-surface transition-colors">
-                    <div class="mb-12">
-                        <div class="w-12 h-12 rounded-full bg-black/5 text-ink flex items-center justify-center mb-6">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
-                        </div>
-                        <h4 class="text-2xl font-serif">Productivity &amp; Data</h4>
-                    </div>
-                    <div class="mt-auto space-y-6">
-                        <div>
-                            <p class="font-bold text-sm uppercase tracking-wider mb-1">Power BI / Excel</p>
-                            <p class="text-sm text-inkMuted">Data organization, metrics modeling, and dashboards.</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm uppercase tracking-wider mb-1">Notion</p>
-                            <p class="text-sm text-inkMuted">Task planning, system documentation, and tracking.</p>
+                            <p class="font-bold text-xs uppercase tracking-wider mb-1">GitHub Pages</p>
+                            <p class="text-sm text-inkMuted">Deploying static demos and maintaining versioned builds.</p>
                         </div>
                     </div>
                 </div>
@@ -669,132 +887,131 @@
             </div>
         </section>
 
-        <!-- SECTION 7: CERTIFICATIONS -->
-        <section id="certifications" class="pt-32">
-            <div class="mb-12 px-2 flex justify-between items-end">
+        <!-- SECTION 6: CERTIFICATIONS -->
+        <section id="certifications" class="pt-20 md:pt-24 reveal">
+            <div class="mb-8 px-2 flex justify-between items-end">
                 <div>
-                    <span class="tag mb-6">06 / Credentials</span>
+                    <span class="tag mb-4">06 / Credentials</span>
                     <h2 class="fluid-h2 font-serif">Certifications.</h2>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
                 <!-- Cert 1: Product Management Simulation (Forage) -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col min-h-[300px]" onclick="openModal('https://i.postimg.cc/yNwT50nq/forage.png')">
-                    <div class="flex justify-between items-start mb-16">
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col p-7 min-h-[200px]" onclick="openModal('https://i.postimg.cc/yNwT50nq/forage.png')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); openModal('https://i.postimg.cc/yNwT50nq/forage.png'); }">
+                    <div class="flex justify-between items-start mb-8">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Forage</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <div class="w-10 h-10 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                         </div>
                     </div>
-                    <div class="mt-auto transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <h3 class="text-2xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Product Management Simulation</h3>
-                        <p class="text-inkMuted text-sm">Click to view certificate.</p>
+                    <div class="mt-auto">
+                        <h3 class="text-xl font-serif mb-1.5 group-hover:text-ink transition-colors">Product Management Simulation</h3>
+                        <p class="text-inkMuted text-xs font-mono uppercase tracking-wider">Click to view</p>
                     </div>
                 </div>
 
                 <!-- Cert 2: Siemens Project Manager Simulation (Forage) -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col min-h-[300px]" onclick="openModal('https://i.postimg.cc/25xJNcbS/forage-siemen-certi-pic.png')">
-                    <div class="flex justify-between items-start mb-16">
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col p-7 min-h-[200px]" onclick="openModal('https://i.postimg.cc/25xJNcbS/forage-siemen-certi-pic.png')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); openModal('https://i.postimg.cc/25xJNcbS/forage-siemen-certi-pic.png'); }">
+                    <div class="flex justify-between items-start mb-8">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Siemens · Forage</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <div class="w-10 h-10 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                         </div>
                     </div>
-                    <div class="mt-auto transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <h3 class="text-2xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Project Manager Job Simulation</h3>
-                        <p class="text-inkMuted text-sm">Click to view certificate.</p>
+                    <div class="mt-auto">
+                        <h3 class="text-xl font-serif mb-1.5 group-hover:text-ink transition-colors">Project Manager Job Simulation</h3>
+                        <p class="text-inkMuted text-xs font-mono uppercase tracking-wider">Click to view</p>
                     </div>
                 </div>
 
                 <!-- Cert 3: Digital Marketing for CXOs (Simplilearn) -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col min-h-[300px]" onclick="openModal('https://i.postimg.cc/TPcSv7yz/cxo-certi.png')">
-                    <div class="flex justify-between items-start mb-16">
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col p-7 min-h-[200px]" onclick="openModal('https://i.postimg.cc/TPcSv7yz/cxo-certi.png')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); openModal('https://i.postimg.cc/TPcSv7yz/cxo-certi.png'); }">
+                    <div class="flex justify-between items-start mb-8">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Simplilearn</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <div class="w-10 h-10 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                         </div>
                     </div>
-                    <div class="mt-auto transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <h3 class="text-2xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Digital Marketing for CXOs</h3>
-                        <p class="text-inkMuted text-sm">Click to view certificate.</p>
+                    <div class="mt-auto">
+                        <h3 class="text-xl font-serif mb-1.5 group-hover:text-ink transition-colors">Digital Marketing for CXOs</h3>
+                        <p class="text-inkMuted text-xs font-mono uppercase tracking-wider">Click to view</p>
                     </div>
                 </div>
 
                 <!-- Cert 4: HP -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col min-h-[300px]" onclick="openModal('https://i.postimg.cc/tgDrMsw9/HP-AI-Era-CT-certificate.jpg')">
-                    <div class="flex justify-between items-start mb-16">
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col p-7 min-h-[200px]" onclick="openModal('https://i.postimg.cc/tgDrMsw9/HP-AI-Era-CT-certificate.jpg')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); openModal('https://i.postimg.cc/tgDrMsw9/HP-AI-Era-CT-certificate.jpg'); }">
+                    <div class="flex justify-between items-start mb-8">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">HP</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <div class="w-10 h-10 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                         </div>
                     </div>
-                    <div class="mt-auto transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <h3 class="text-2xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Critical Thinking in the AI era</h3>
-                        <p class="text-inkMuted text-sm">Click to view certificate.</p>
+                    <div class="mt-auto">
+                        <h3 class="text-xl font-serif mb-1.5 group-hover:text-ink transition-colors">Critical Thinking in the AI Era</h3>
+                        <p class="text-inkMuted text-xs font-mono uppercase tracking-wider">Click to view</p>
                     </div>
                 </div>
 
                 <!-- Cert 5: Gemini -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col min-h-[300px]" onclick="openModal('https://i.postimg.cc/d0nWxhpZ/GEMINI-CERTIFICATE.png')">
-                    <div class="flex justify-between items-start mb-16">
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col p-7 min-h-[200px]" onclick="openModal('https://i.postimg.cc/d0nWxhpZ/GEMINI-CERTIFICATE.png')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); openModal('https://i.postimg.cc/d0nWxhpZ/GEMINI-CERTIFICATE.png'); }">
+                    <div class="flex justify-between items-start mb-8">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Gemini</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <div class="w-10 h-10 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                         </div>
                     </div>
-                    <div class="mt-auto transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <h3 class="text-2xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Gemini Certified University Student</h3>
-                        <p class="text-inkMuted text-sm">Click to view certificate.</p>
+                    <div class="mt-auto">
+                        <h3 class="text-xl font-serif mb-1.5 group-hover:text-ink transition-colors">Gemini Certified University Student</h3>
+                        <p class="text-inkMuted text-xs font-mono uppercase tracking-wider">Click to view</p>
                     </div>
                 </div>
 
                 <!-- Cert 6: Google -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col min-h-[300px]" onclick="openModal('https://i.postimg.cc/ZRMwJ1TC/Google-certificate.png')">
-                    <div class="flex justify-between items-start mb-16">
+                <div role="button" tabindex="0" class="bento-card interactive cursor-pointer group flex flex-col p-7 min-h-[200px]" onclick="openModal('https://i.postimg.cc/ZRMwJ1TC/Google-certificate.png')" onkeydown="if(event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); openModal('https://i.postimg.cc/ZRMwJ1TC/Google-certificate.png'); }">
+                    <div class="flex justify-between items-start mb-8">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Google</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        <div class="w-10 h-10 rounded-full border border-ink/10 flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-300">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                         </div>
                     </div>
-                    <div class="mt-auto transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <h3 class="text-2xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Google Digital Marketing Certificate</h3>
-                        <p class="text-inkMuted text-sm">Click to view certificate.</p>
+                    <div class="mt-auto">
+                        <h3 class="text-xl font-serif mb-1.5 group-hover:text-ink transition-colors">Google Digital Marketing Certificate</h3>
+                        <p class="text-inkMuted text-xs font-mono uppercase tracking-wider">Click to view</p>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- SECTION 8: EDUCATION -->
-        <section id="education" class="pt-32 reveal">
-            <div class="mb-12 px-2">
-                <span class="tag mb-6">07 / Education</span>
+        <!-- SECTION 7: EDUCATION -->
+        <section id="education" class="pt-20 md:pt-24 reveal">
+            <div class="mb-6 px-2">
+                <span class="tag">07 / Education</span>
             </div>
-            
-            <div class="bento-card bg-ink text-base border-none p-12 md:p-24 overflow-hidden relative">
-                <!-- Abstract decorative element -->
-                <div class="absolute -right-20 -top-20 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
-                
-                <div class="grid lg:grid-cols-2 gap-16 relative z-10 items-center">
+
+            <div class="bento-card bg-ink text-cream border-none p-8 sm:p-12 md:p-16 overflow-hidden relative">
+                <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid lg:grid-cols-2 gap-10 md:gap-14 relative z-10 items-center">
                     <div>
-                        <h4 class="text-[6rem] md:text-[10rem] font-serif leading-none tracking-tighter mb-4">97.6</h4>
-                        <p class="text-2xl font-serif italic text-base/70">MAH-CET Percentile — National Top 1.5%</p>
+                        <h4 class="text-[5rem] sm:text-[7rem] md:text-[8.5rem] font-serif leading-none tracking-tighter mb-3">97.6</h4>
+                        <p class="text-xl md:text-2xl font-serif italic text-cream/75">MAH-CET Percentile — National Top 1.5%</p>
                     </div>
-                    
-                    <div class="space-y-10 border-t lg:border-t-0 lg:border-l border-white/10 pt-10 lg:pt-0 lg:pl-16">
+
+                    <div class="space-y-8 border-t lg:border-t-0 lg:border-l border-white/15 pt-8 lg:pt-0 lg:pl-12">
                         <div>
-                            <p class="font-mono text-xs uppercase tracking-widest text-base/50 mb-2">Undergraduate · Present</p>
-                            <h3 class="text-3xl font-serif mb-2">K.P.B. Hinduja College of Commerce</h3>
-                            <p class="text-base/80 text-lg leading-relaxed">
+                            <p class="font-mono text-xs uppercase tracking-widest text-cream/55 mb-2">Undergraduate · Expected 2028</p>
+                            <h3 class="text-2xl md:text-3xl font-serif mb-2">K.P.B. Hinduja College of Commerce</h3>
+                            <p class="text-cream/80 text-base md:text-lg leading-relaxed">
                                 Bachelor of Management Studies (BMS) — <strong class="text-white font-semibold">8.10 CGPA — Year 1</strong>, Specializing in Marketing (Year 2).
                             </p>
                         </div>
-                        <div class="pt-8 border-t border-white/10">
-                            <p class="font-mono text-xs uppercase tracking-widest text-base/50 mb-2">Secondary Education</p>
-                            <h3 class="text-2xl font-serif mb-2">ICSE Board Examination</h3>
-                            <p class="text-base/80 text-lg">85% Aggregate Score</p>
+                        <div class="pt-6 border-t border-white/15">
+                            <p class="font-mono text-xs uppercase tracking-widest text-cream/55 mb-2">Secondary Education</p>
+                            <h3 class="text-xl md:text-2xl font-serif mb-1">ICSE Board Examination</h3>
+                            <p class="text-cream/80 text-base md:text-lg">85% Aggregate Score</p>
                         </div>
                     </div>
                 </div>
@@ -802,49 +1019,53 @@
         </section>
 
         <!-- FOOTER -->
-        <footer class="pt-24 pb-12 px-2">
-            <div class="bento-card bg-surface border border-black/5 p-10 md:p-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+        <footer class="pt-16 md:pt-20 pb-10 px-1">
+            <div class="bento-card bg-surface border border-black/5 p-8 sm:p-10 md:p-14 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-3">Open to Internships · Mumbai</p>
-                    <h3 class="text-3xl md:text-4xl font-serif text-ink">Let's build something meaningful.</h3>
+                    <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-2.5">Open to Internships</p>
+                    <h3 class="text-3xl md:text-4xl font-serif text-ink">Let’s build something meaningful.</h3>
                 </div>
-                <div class="flex flex-wrap items-center gap-4">
-                    <button onclick="copyEmail(this)" class="bg-ink text-base px-8 py-4 rounded-full text-xs font-mono font-bold uppercase tracking-widest magnetic inline-block">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="copyEmail(this)" class="bg-ink text-cream px-7 py-3.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest magnetic inline-block cursor-pointer">
                         aanshg2007@gmail.com
                     </button>
-                    <button type="button" onclick="toggleResumeModal()" class="border border-ink/10 text-ink px-8 py-4 rounded-full text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-block cursor-pointer">
+                    <a href="https://linkedin.com/in/aansh1" target="_blank" rel="noopener noreferrer" class="border border-ink/15 text-ink px-7 py-3.5 rounded-full text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-flex items-center gap-2">
+                        <span>LinkedIn</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                    <button type="button" onclick="toggleResumeModal()" class="border border-ink/15 text-ink px-7 py-3.5 rounded-full text-xs font-mono font-bold hover:bg-black/5 transition-colors uppercase tracking-widest magnetic inline-block cursor-pointer">
                         Resume
                     </button>
                 </div>
             </div>
-            <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 px-4 text-xs font-mono uppercase tracking-widest text-ink/40">
+            <div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-3 px-4 text-[11px] font-mono uppercase tracking-widest text-ink/45">
                 <span>© 2026 Aansh Gupta</span>
-                <span>Thane · Mumbai, India</span>
+                <span>Maharashtra, India</span>
             </div>
         </footer>
 
     </main>
 
-    <!-- MODAL 1: POCKET AI (STARTUP BREAKDOWN YCW26) -->
-    <div id="pocket-project-view" class="modal-overlay">
-        <div class="max-w-5xl mx-auto my-8 bg-surface rounded-[2.5rem] p-8 md:p-16 shadow-2xl border border-black/5 relative">
-            <button onclick="togglePocketProject()" class="fixed md:absolute top-6 right-6 w-14 h-14 bg-surfaceAlt text-ink rounded-full flex items-center justify-center text-3xl hover:bg-ink hover:text-base transition-colors z-50 shadow-md">×</button>
-            
-            <span class="tag mb-6">Product Strategy / YC W26</span>
-            <h2 class="fluid-h2 font-serif mb-4">Startup Breakdown YCW26.</h2>
-            <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-12">Pocket AI Analysis</p>
+    <!-- MODAL 1: POCKET AI (YC W26) -->
+    <div id="pocket-project-view" class="modal-overlay" onclick="if(event.target === this) togglePocketProject()">
+        <div class="max-w-5xl mx-auto my-6 bg-surface rounded-[2.25rem] p-6 sm:p-10 md:p-14 shadow-2xl border border-black/5 relative">
+            <button type="button" onclick="togglePocketProject()" class="fixed md:absolute top-5 right-5 w-12 h-12 bg-surfaceAlt text-ink rounded-full flex items-center justify-center text-2xl hover:bg-ink hover:text-cream transition-colors z-50 shadow-md cursor-pointer" aria-label="Close case study">×</button>
 
-            <div class="grid md:grid-cols-2 gap-8">
+            <span class="tag mb-5">Product Strategy / YC W26</span>
+            <h2 class="fluid-h2 font-serif mb-3">Pocket AI (YC W26).</h2>
+            <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-10">Startup Breakdown &amp; GTM Analysis</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
                 <!-- Section 1 -->
-                <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem] space-y-5">
-                    <h3 class="text-2xl font-serif text-ink border-b border-black/10 pb-4">1. What Makes Pocket Different?</h3>
-                    <p class="text-ink/80 leading-relaxed">
+                <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem] space-y-4">
+                    <h3 class="text-xl md:text-2xl font-serif text-ink border-b border-black/10 pb-3">1. What Makes Pocket Different?</h3>
+                    <p class="text-ink/80 leading-relaxed text-sm md:text-base">
                         Most AI note-taking apps rely entirely on a phone to record conversations. That often means battery drain, interruptions from notifications, or having to switch calls to speaker mode.
                     </p>
-                    <p class="text-ink/80 leading-relaxed">
+                    <p class="text-ink/80 leading-relaxed text-sm md:text-base">
                         Pocket takes a different approach. It is a dedicated AI recording device that attaches to the back of a phone using MagSafe (or a magnetic adapter for non-MagSafe phones). It uses two studio microphones for in-person conversations and a contact microphone to record phone calls without requiring speaker mode.
                     </p>
-                    <div>
+                    <div class="text-sm md:text-base">
                         <p class="font-semibold text-ink mb-2">After recording, Pocket automatically generates:</p>
                         <ul class="list-disc list-inside space-y-1 text-ink/80">
                             <li>AI summaries</li>
@@ -853,49 +1074,49 @@
                             <li>Searchable transcripts</li>
                         </ul>
                     </div>
-                    <p class="text-ink/80 leading-relaxed">
+                    <p class="text-ink/80 leading-relaxed text-sm md:text-base">
                         One thing I found particularly interesting is its pricing model. Instead of locking the core experience behind a subscription, Pocket includes lifetime core features such as unlimited recording, transcription, summaries, and mind maps. Users can upgrade to Pocket Pro only if they want advanced AI features like speaker identification, custom templates, and more powerful AI models.
                     </p>
                 </div>
 
                 <!-- Right Column: Sections 2 & 3 -->
-                <div class="space-y-8">
+                <div class="space-y-6">
                     <!-- Section 2 -->
-                    <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem] space-y-5">
-                        <div class="border-b border-black/10 pb-4">
-                            <h3 class="text-2xl font-serif text-ink">2. Product Design Ideas</h3>
-                            <p class="text-xs font-mono uppercase tracking-wider text-inkMuted mt-1">These are my suggestions and are not current Pocket features.</p>
+                    <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem] space-y-4">
+                        <div class="border-b border-black/10 pb-3">
+                            <h3 class="text-xl md:text-2xl font-serif text-ink">2. Product Design Ideas</h3>
+                            <p class="text-[11px] font-mono uppercase tracking-wider text-inkMuted mt-1">Suggested upgrades — not current Pocket features.</p>
                         </div>
-                        <ul class="space-y-5 text-ink/80">
+                        <ul class="space-y-4 text-ink/80 text-sm md:text-base">
                             <li>
-                                <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">01 / Pro Display Edition</p>
+                                <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">01 / Pro Display Edition</p>
                                 <p class="leading-relaxed">A premium version with a small monochrome display showing battery level, storage remaining, recording mode, and connection status. This could make the product feel more premium while improving usability.</p>
                             </li>
                             <li>
-                                <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">02 / Pass-Through Wireless Charging</p>
+                                <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">02 / Pass-Through Wireless Charging</p>
                                 <p class="leading-relaxed">Pocket already supports MagSafe, but adding pass-through wireless charging would allow users to charge their phone while Pocket remains attached, creating a more seamless everyday experience.</p>
                             </li>
                             <li>
-                                <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">03 / Enhanced Haptic Feedback</p>
-                                <p class="leading-relaxed">Pocket already provides vibration feedback when recording starts and stops. I think expanding this to include low-battery and successful-sync notifications would make the device even easier to use without constantly checking the app.</p>
+                                <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">03 / Enhanced Haptic Feedback</p>
+                                <p class="leading-relaxed">Pocket already provides vibration feedback when recording starts and stops. Expanding this to include low-battery and successful-sync notifications would make the device easier to use without constantly checking the app.</p>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Section 3 -->
-                    <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem] space-y-5">
-                        <h3 class="text-2xl font-serif text-ink border-b border-black/10 pb-4">3. Growth &amp; Marketing Ideas</h3>
-                        <ul class="space-y-5 text-ink/80">
+                    <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem] space-y-4">
+                        <h3 class="text-xl md:text-2xl font-serif text-ink border-b border-black/10 pb-3">3. Growth &amp; Marketing Ideas</h3>
+                        <ul class="space-y-4 text-ink/80 text-sm md:text-base">
                             <li>
-                                <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">01 / University Partnerships</p>
+                                <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">01 / University Partnerships</p>
                                 <p class="leading-relaxed">Partner with universities and student disability support centres where students with ADHD or note-taking difficulties could benefit from hands-free recording and AI-generated notes.</p>
                             </li>
                             <li>
-                                <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">02 / Professional Industry Packages</p>
+                                <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">02 / Professional Industry Packages</p>
                                 <p class="leading-relaxed">Create dedicated versions for doctors, therapists, lawyers, consultants, and sales professionals, with workflows and templates tailored to their specific needs.</p>
                             </li>
                             <li>
-                                <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">03 / Community Template Marketplace</p>
+                                <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">03 / Community Template Marketplace</p>
                                 <p class="leading-relaxed">Allow educators, consultants, founders, and professionals to create and share custom summary templates. This could strengthen the ecosystem while encouraging users to contribute and showcase best practices.</p>
                             </li>
                         </ul>
@@ -904,56 +1125,56 @@
             </div>
 
             <!-- Section 4: Final Thoughts (Strictly 4th, full width) -->
-            <div class="bg-ink text-base p-8 md:p-10 rounded-[2rem] mt-8">
-                <h3 class="text-2xl font-serif italic border-b border-white/10 pb-4 mb-5">4. Final Thoughts</h3>
-                <p class="text-base/85 leading-relaxed text-base md:text-lg">
-                    Pocket stands out because it combines dedicated hardware with AI instead of relying only on software. By removing common recording friction and keeping its core features available without a mandatory subscription, it offers a compelling alternative to traditional AI note-taking apps. I believe expanding into education and professional industries, while continuing to improve the hardware experience, could help Pocket reach a much broader audience.
+            <div class="bg-ink text-cream p-6 sm:p-8 rounded-[1.75rem] mt-6">
+                <h3 class="text-xl md:text-2xl font-serif italic border-b border-white/15 pb-3 mb-4">4. Final Thoughts</h3>
+                <p class="text-cream/85 leading-relaxed text-sm md:text-base">
+                    Pocket stands out because it combines dedicated hardware with AI instead of relying only on software. By removing common recording friction and keeping its core features available without a mandatory subscription, it offers a compelling alternative to traditional AI note-taking apps. Expanding into education and professional industries, while continuing to improve the hardware experience, could help Pocket reach a much broader audience.
                 </p>
             </div>
         </div>
     </div>
 
     <!-- MODAL 2: MAMAEARTH TURNAROUND -->
-    <div id="mamaearth-project-view" class="modal-overlay">
-        <div class="max-w-5xl mx-auto my-8 bg-surface rounded-[2.5rem] p-8 md:p-16 shadow-2xl border border-black/5 relative">
-            <button onclick="toggleMamaearthProject()" class="fixed md:absolute top-6 right-6 w-14 h-14 bg-surfaceAlt text-ink rounded-full flex items-center justify-center text-3xl hover:bg-ink hover:text-base transition-colors z-50 shadow-md">×</button>
-            
-            <span class="tag mb-6">Brand Strategy / Case Study</span>
-            <h2 class="fluid-h2 font-serif mb-4">Mamaearth Turnaround.</h2>
-            <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-12">Post-IPO Brand Trust &amp; Portfolio Analysis</p>
+    <div id="mamaearth-project-view" class="modal-overlay" onclick="if(event.target === this) toggleMamaearthProject()">
+        <div class="max-w-5xl mx-auto my-6 bg-surface rounded-[2.25rem] p-6 sm:p-10 md:p-14 shadow-2xl border border-black/5 relative">
+            <button type="button" onclick="toggleMamaearthProject()" class="fixed md:absolute top-5 right-5 w-12 h-12 bg-surfaceAlt text-ink rounded-full flex items-center justify-center text-2xl hover:bg-ink hover:text-cream transition-colors z-50 shadow-md cursor-pointer" aria-label="Close case study">×</button>
 
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem] space-y-5">
-                    <h3 class="text-2xl font-serif text-ink border-b border-black/10 pb-4">The Core Problems</h3>
-                    <ul class="space-y-5 text-ink/80">
+            <span class="tag mb-5">Brand Strategy / Case Study</span>
+            <h2 class="fluid-h2 font-serif mb-3">Mamaearth Turnaround.</h2>
+            <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-10">Post-IPO Brand Trust &amp; Portfolio Analysis</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem] space-y-4">
+                    <h3 class="text-xl md:text-2xl font-serif text-ink border-b border-black/10 pb-3">The Core Problems</h3>
+                    <ul class="space-y-4 text-ink/80 text-sm md:text-base">
                         <li>
-                            <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">01 / Diluted Brand Trust</p>
-                            <p class="leading-relaxed">Aggressive "toxin-free" and "natural" positioning faced consumer skepticism as shoppers scrutinized ingredient lists and perceived a gap between marketing claims and product efficacy.</p>
+                            <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">01 / Diluted Brand Trust</p>
+                            <p class="leading-relaxed">Aggressive “toxin-free” and “natural” positioning faced consumer skepticism as shoppers scrutinized ingredient lists and perceived a gap between marketing claims and product efficacy.</p>
                         </li>
                         <li>
-                            <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">02 / SKU Bloat &amp; Over-Expansion</p>
+                            <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">02 / SKU Bloat &amp; Over-Expansion</p>
                             <p class="leading-relaxed">Rapid launches across dozens of categories stretched marketing budgets thin, created inventory drag in offline general trade, and diluted hero-product recall.</p>
                         </li>
                         <li>
-                            <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">03 / Rising CAC &amp; Low Repeat Rates</p>
+                            <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">03 / Rising CAC &amp; Low Repeat Rates</p>
                             <p class="leading-relaxed">Heavy reliance on influencer marketing drove high initial trial, but weaker repeat purchase velocity compressed post-IPO margins.</p>
                         </li>
                     </ul>
                 </div>
 
-                <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem] space-y-5">
-                    <h3 class="text-2xl font-serif text-ink border-b border-black/10 pb-4">Proposed Turnaround Strategy</h3>
-                    <ul class="space-y-5 text-ink/80">
+                <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem] space-y-4">
+                    <h3 class="text-xl md:text-2xl font-serif text-ink border-b border-black/10 pb-3">Proposed Turnaround Strategy</h3>
+                    <ul class="space-y-4 text-ink/80 text-sm md:text-base">
                         <li>
-                            <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">01 / Ruthless SKU Rationalization</p>
+                            <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">01 / Ruthless SKU Rationalization</p>
                             <p class="leading-relaxed">Cut underperforming tail SKUs and double down on high-repeat hero products (face washes, sunscreens, hair oils) to restore shelf productivity and brand clarity.</p>
                         </li>
                         <li>
-                            <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">02 / Verifiable Transparency</p>
-                            <p class="leading-relaxed">Shift from vague "natural" claims to batch-level lab reports, QR-scannable ingredient disclosures, and dermatologist-backed clinical testing.</p>
+                            <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">02 / Verifiable Transparency</p>
+                            <p class="leading-relaxed">Shift from vague “natural” claims to batch-level lab reports, QR-scannable ingredient disclosures, and dermatologist-backed clinical testing.</p>
                         </li>
                         <li>
-                            <p class="font-mono text-xs uppercase tracking-widest text-ink font-bold mb-1">03 / Retention Over Acquisition</p>
+                            <p class="font-mono text-[11px] uppercase tracking-widest text-ink font-bold mb-1">03 / Retention Over Acquisition</p>
                             <p class="leading-relaxed">Reallocate top-of-funnel influencer spend toward product reformulation, loyalty bundles, and disciplined offline distributor inventory management.</p>
                         </li>
                     </ul>
@@ -963,51 +1184,51 @@
     </div>
 
     <!-- MODAL 3: SWIGGY VS ZOMATO AUDIT -->
-    <div id="swiggy-project-view" class="modal-overlay">
-        <div class="max-w-5xl mx-auto my-8 bg-surface rounded-[2.5rem] p-8 md:p-16 shadow-2xl border border-black/5 relative">
-            <button onclick="toggleSwiggyProject()" class="fixed md:absolute top-6 right-6 w-14 h-14 bg-surfaceAlt text-ink rounded-full flex items-center justify-center text-3xl hover:bg-ink hover:text-base transition-colors z-50 shadow-md">×</button>
-            
-            <span class="tag mb-6">Project Analysis / 01</span>
-            <h2 class="fluid-h2 font-serif mb-12">Audit Findings.</h2>
+    <div id="swiggy-project-view" class="modal-overlay" onclick="if(event.target === this) toggleSwiggyProject()">
+        <div class="max-w-5xl mx-auto my-6 bg-surface rounded-[2.25rem] p-6 sm:p-10 md:p-14 shadow-2xl border border-black/5 relative">
+            <button type="button" onclick="toggleSwiggyProject()" class="fixed md:absolute top-5 right-5 w-12 h-12 bg-surfaceAlt text-ink rounded-full flex items-center justify-center text-2xl hover:bg-ink hover:text-cream transition-colors z-50 shadow-md cursor-pointer" aria-label="Close audit">×</button>
 
-            <div class="grid lg:grid-cols-2 gap-8 items-start">
-                <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem]">
-                    <h4 class="text-xl font-serif italic border-b border-black/10 pb-5 mb-6 text-ink">Insights</h4>
-                    <ul class="space-y-6 text-ink text-base md:text-lg leading-relaxed">
-                        <li class="flex gap-4">
-                            <span class="text-inkMuted font-mono text-sm pt-1">01 /</span>
+            <span class="tag mb-5">Pricing Audit / 13 Breakpoints</span>
+            <h2 class="fluid-h2 font-serif mb-10">Audit Findings.</h2>
+
+            <div class="grid lg:grid-cols-2 gap-6 items-start">
+                <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem]">
+                    <h4 class="text-xl font-serif italic border-b border-black/10 pb-4 mb-5 text-ink">Insights</h4>
+                    <ul class="space-y-5 text-ink text-sm md:text-base leading-relaxed">
+                        <li class="flex gap-3">
+                            <span class="text-inkMuted font-mono text-xs pt-1 shrink-0">01 /</span>
                             <span>Identified hidden charges (platform fee, packaging, GST) that increased final order value by 15–40% above listed menu prices — documented with real screenshots.</span>
                         </li>
-                        <li class="flex gap-4">
-                            <span class="text-inkMuted font-mono text-sm pt-1">02 /</span>
+                        <li class="flex gap-3">
+                            <span class="text-inkMuted font-mono text-xs pt-1 shrink-0">02 /</span>
                             <span>Compared coupon accessibility and discount transparency between Swiggy and Zomato — found Swiggy buries coupon eligibility behind cart conditions while Zomato surfaces savings more visibly at checkout.</span>
                         </li>
                     </ul>
                 </div>
 
                 <div>
-                    <img src="https://i.postimg.cc/zXJF9zw3/Screenshot-2026-12-13-153119.png" alt="Swiggy vs Zomato Audit Screenshots" class="w-full rounded-[2rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.02] transition-transform" onclick="openModal(this.src)">
-                    <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted text-center mt-3">Click screenshot to zoom</p>
+                    <img src="https://i.postimg.cc/zXJF9zw3/Screenshot-2026-12-13-153119.png" alt="Swiggy vs Zomato Audit Screenshots" class="w-full rounded-[1.75rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.015] transition-transform" onclick="openModal(this.src)">
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted text-center mt-2.5">Click screenshot to zoom</p>
                 </div>
             </div>
-            
-            <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem] mt-8">
-                <h4 class="text-xl font-serif italic border-b border-black/10 pb-6 mb-8 text-ink">How would I improve it?</h4>
-                <ul class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-16 gap-y-8 text-ink font-medium text-base md:text-lg">
-                    <li class="flex gap-6">
-                        <span class="text-inkMuted font-mono text-sm pt-1">01 /</span> 
+
+            <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem] mt-6">
+                <h4 class="text-xl font-serif italic border-b border-black/10 pb-4 mb-6 text-ink">How would I improve it?</h4>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-x-12 text-ink font-medium text-sm md:text-base">
+                    <li class="flex gap-4">
+                        <span class="text-inkMuted font-mono text-xs pt-1 shrink-0">01 /</span>
                         <span><strong class="font-bold text-ink">Real Final Price Earlier:</strong> Show estimated final payable amount directly on the restaurant page.</span>
                     </li>
-                    <li class="flex gap-6">
-                        <span class="text-inkMuted font-mono text-sm pt-1">02 /</span> 
+                    <li class="flex gap-4">
+                        <span class="text-inkMuted font-mono text-xs pt-1 shrink-0">02 /</span>
                         <span><strong class="font-bold text-ink">Coupon Eligibility Indicator:</strong> Clearly indicate whether a coupon is applicable before adding items.</span>
                     </li>
-                    <li class="flex gap-6">
-                        <span class="text-inkMuted font-mono text-sm pt-1">03 /</span> 
+                    <li class="flex gap-4">
+                        <span class="text-inkMuted font-mono text-xs pt-1 shrink-0">03 /</span>
                         <span><strong class="font-bold text-ink">Charge Breakdown Preview:</strong> Display platform fees and packaging charges before checkout.</span>
                     </li>
-                    <li class="flex gap-6">
-                        <span class="text-inkMuted font-mono text-sm pt-1">04 /</span> 
+                    <li class="flex gap-4">
+                        <span class="text-inkMuted font-mono text-xs pt-1 shrink-0">04 /</span>
                         <span><strong class="font-bold text-ink">Savings Dashboard:</strong> Show users: Total saved this month, Discount history, and Membership benefits.</span>
                     </li>
                 </ul>
@@ -1017,17 +1238,17 @@
 
     <!-- MODAL 4: AUTOMATED AI B2B LEAD QUALIFICATION PIPELINE -->
     <div id="lead-pipeline-project-view" class="modal-overlay" onclick="if(event.target === this) toggleLeadPipelineProject()">
-        <div class="max-w-5xl mx-auto my-8 bg-surface rounded-[2.5rem] p-8 md:p-16 shadow-2xl border border-black/5 relative">
-            <button type="button" onclick="toggleLeadPipelineProject()" class="fixed md:absolute top-6 right-6 w-14 h-14 bg-surfaceAlt text-ink rounded-full flex items-center justify-center text-3xl hover:bg-ink hover:text-base transition-colors z-50 shadow-md cursor-pointer" aria-label="Close project">×</button>
-            
-            <span class="tag mb-6">AI Systems / Founder’s Office</span>
-            <h2 class="fluid-h2 font-serif mb-4">Automated AI B2B Lead Qualification Pipeline.</h2>
-            <p class="text-lg md:text-xl text-inkMuted leading-relaxed mb-8 max-w-3xl">
+        <div class="max-w-5xl mx-auto my-6 bg-surface rounded-[2.25rem] p-6 sm:p-10 md:p-14 shadow-2xl border border-black/5 relative">
+            <button type="button" onclick="toggleLeadPipelineProject()" class="fixed md:absolute top-5 right-5 w-12 h-12 bg-surfaceAlt text-ink rounded-full flex items-center justify-center text-2xl hover:bg-ink hover:text-cream transition-colors z-50 shadow-md cursor-pointer" aria-label="Close project">×</button>
+
+            <span class="tag mb-5">AI Systems / Workflow Automation</span>
+            <h2 class="fluid-h2 font-serif mb-3">Automated AI B2B Lead Qualification Pipeline.</h2>
+            <p class="text-base md:text-lg text-inkMuted leading-relaxed mb-6 max-w-3xl">
                 Turns raw inbound form submissions into scored, reasoned leads with drafted outreach and real-time Hot-lead alerts.
             </p>
 
             <!-- Tech Stack Badges -->
-            <div class="flex flex-wrap gap-2 mb-12">
+            <div class="flex flex-wrap gap-2 mb-8">
                 <span class="tag bg-surfaceAlt border-none">Make.com</span>
                 <span class="tag bg-surfaceAlt border-none">Google Gemini API</span>
                 <span class="tag bg-surfaceAlt border-none">Tally</span>
@@ -1037,56 +1258,56 @@
             </div>
 
             <!-- Problem & Workflow Built -->
-            <div class="grid md:grid-cols-2 gap-8 mb-10">
-                <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem] space-y-4">
-                    <h3 class="text-2xl font-serif text-ink border-b border-black/10 pb-4">01 / The Problem</h3>
-                    <p class="text-ink/80 leading-relaxed text-base">
-                        Early-stage sales and Founder’s Office teams waste hours manually triaging inbound demo requests, often replying too slowly to high-intent decision-makers while digging through student or low-fit submissions.
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem] space-y-3">
+                    <h3 class="text-xl md:text-2xl font-serif text-ink border-b border-black/10 pb-3">01 / The Problem</h3>
+                    <p class="text-ink/80 leading-relaxed text-sm md:text-base">
+                        Early-stage sales teams waste hours manually triaging inbound demo requests, often replying too slowly to high-intent decision-makers while digging through student or low-fit submissions.
                     </p>
                 </div>
 
-                <div class="bg-surfaceAlt p-8 md:p-10 rounded-[2rem] space-y-4">
-                    <h3 class="text-2xl font-serif text-ink border-b border-black/10 pb-4">02 / Workflow Built</h3>
-                    <p class="text-ink/80 leading-relaxed text-base">
+                <div class="bg-surfaceAlt p-6 sm:p-8 rounded-[1.75rem] space-y-3">
+                    <h3 class="text-xl md:text-2xl font-serif text-ink border-b border-black/10 pb-3">02 / Workflow Built</h3>
+                    <p class="text-ink/80 leading-relaxed text-sm md:text-base">
                         Engineered an instant webhook pipeline (<strong class="text-ink font-semibold">Tally → Make.com → Gemini AI → Parse JSON → Router</strong>). Each lead is scored against role and company-size criteria (<strong class="text-ink font-semibold">Hot / Warm / Cold</strong>), logged with a 1-sentence rationale and a personalized 2-sentence outreach draft in Google Sheets, and routed through a conditional filter so only Hot leads fire an instant Gmail alert.
                     </p>
                 </div>
             </div>
 
             <!-- System Visuals -->
-            <div class="space-y-8">
-                <div class="bg-surfaceAlt p-6 md:p-8 rounded-[2rem]">
-                    <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-4">Make.com Automation Scenario Workflow</p>
-                    <img src="https://i.postimg.cc/pdqTnrXC/Screenshot-2026-12-24-202239.png" alt="Make.com Automation Scenario Workflow" class="w-full rounded-[1.5rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.01] transition-transform" onclick="openModal(this.src)">
-                    <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted text-center mt-3">Click screenshot to zoom</p>
+            <div class="space-y-6">
+                <div class="bg-surfaceAlt p-5 sm:p-7 rounded-[1.75rem]">
+                    <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-3">Make.com Automation Scenario Workflow</p>
+                    <img src="https://i.postimg.cc/pdqTnrXC/Screenshot-2026-12-24-202239.png" alt="Make.com Automation Scenario Workflow" class="w-full rounded-[1.25rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.01] transition-transform" onclick="openModal(this.src)">
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted text-center mt-2.5">Click screenshot to zoom</p>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="bg-surfaceAlt p-6 md:p-8 rounded-[2rem]">
-                        <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-4">Inbound Lead Form (Tally)</p>
-                        <img src="https://i.postimg.cc/7Lxh60DX/Screenshot-2026-12-24-202102.png" alt="Tally Inbound Lead Form" class="w-full rounded-[1.5rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.02] transition-transform" onclick="openModal(this.src)">
-                        <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted text-center mt-3">Click screenshot to zoom</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-surfaceAlt p-5 sm:p-7 rounded-[1.75rem]">
+                        <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-3">Inbound Lead Form (Tally)</p>
+                        <img src="https://i.postimg.cc/7Lxh60DX/Screenshot-2026-12-24-202102.png" alt="Tally Inbound Lead Form" class="w-full rounded-[1.25rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.015] transition-transform" onclick="openModal(this.src)">
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted text-center mt-2.5">Click screenshot to zoom</p>
                     </div>
 
-                    <div class="bg-surfaceAlt p-6 md:p-8 rounded-[2rem]">
-                        <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-4">Scored Leads &amp; Drafted Outreach (Google Sheets)</p>
-                        <img src="https://i.postimg.cc/nLHrzBZw/Screenshot-2026-12-24-202154.png" alt="Google Sheets Scored Leads Output" class="w-full rounded-[1.5rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.02] transition-transform" onclick="openModal(this.src)">
-                        <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted text-center mt-3">Click screenshot to zoom</p>
+                    <div class="bg-surfaceAlt p-5 sm:p-7 rounded-[1.75rem]">
+                        <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-3">Scored Leads &amp; Drafted Outreach (Google Sheets)</p>
+                        <img src="https://i.postimg.cc/nLHrzBZw/Screenshot-2026-12-24-202154.png" alt="Google Sheets Scored Leads Output" class="w-full rounded-[1.25rem] border border-black/5 shadow-soft cursor-pointer hover:scale-[1.015] transition-transform" onclick="openModal(this.src)">
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-inkMuted text-center mt-2.5">Click screenshot to zoom</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 5: RESUME (v4) -->
+    <!-- MODAL 5: RESUME (One-Page A4) -->
     <div id="resume-modal-view" class="modal-overlay" onclick="if(event.target === this) toggleResumeModal()">
         <div class="max-w-4xl mx-auto my-6 relative">
             <!-- Top Action Bar -->
             <div class="no-print flex justify-end items-center gap-3 mb-4">
-                <button type="button" onclick="printResume()" class="bg-ink text-base px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest hover:opacity-90 transition-opacity cursor-pointer shadow-md">
+                <button type="button" onclick="printResume()" class="bg-ink text-cream px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest hover:opacity-90 transition-opacity cursor-pointer shadow-md">
                     Print / Save PDF
                 </button>
-                <button type="button" onclick="toggleResumeModal()" class="w-11 h-11 bg-surface text-ink rounded-full flex items-center justify-center text-2xl hover:bg-ink hover:text-base transition-colors shadow-md cursor-pointer" aria-label="Close resume">×</button>
+                <button type="button" onclick="toggleResumeModal()" class="w-11 h-11 bg-surface text-ink rounded-full flex items-center justify-center text-2xl hover:bg-ink hover:text-cream transition-colors shadow-md cursor-pointer" aria-label="Close resume">×</button>
             </div>
 
             <!-- Resume Paper Sheet -->
@@ -1248,9 +1469,9 @@
     </div>
 
     <!-- Image Zoom Modal -->
-    <div id="modal" class="fixed inset-0 z-[4000] bg-base/95 backdrop-blur-sm hidden items-center justify-center p-6 opacity-0 transition-opacity duration-300">
-        <button id="modal-close" class="absolute top-8 right-8 w-16 h-16 bg-white text-ink rounded-full shadow-lg flex items-center justify-center text-3xl hover:scale-110 transition-transform">×</button>
-        <img id="modal-img" class="max-w-full max-h-[90vh] object-contain rounded-[2rem] shadow-2xl border border-black/5" src="" alt="Preview">
+    <div id="modal" class="fixed inset-0 z-[4000] bg-cream/95 backdrop-blur-sm hidden items-center justify-center p-6 opacity-0 transition-opacity duration-300">
+        <button id="modal-close" type="button" class="absolute top-6 right-6 w-14 h-14 bg-white text-ink rounded-full shadow-lg flex items-center justify-center text-3xl hover:scale-110 transition-transform cursor-pointer" aria-label="Close image preview">×</button>
+        <img id="modal-img" class="max-w-full max-h-[90vh] object-contain rounded-[1.75rem] shadow-2xl border border-black/5" src="" alt="Preview">
     </div>
 
     <script>
@@ -1277,50 +1498,46 @@
             magnets.forEach((magnet) => {
                 magnet.addEventListener('mousemove', (e) => {
                     const rect = magnet.getBoundingClientRect();
-                    const x = (e.clientX - rect.left - rect.width / 2) * 0.3;
-                    const y = (e.clientY - rect.top - rect.height / 2) * 0.3;
-                    gsap.to(magnet, { x: x, y: y, duration: 0.4, ease: "power2.out" });
+                    const x = (e.clientX - rect.left - rect.width / 2) * 0.25;
+                    const y = (e.clientY - rect.top - rect.height / 2) * 0.25;
+                    gsap.to(magnet, { x: x, y: y, duration: 0.35, ease: "power2.out" });
                 });
-                
+
                 magnet.addEventListener('mouseleave', () => {
-                    gsap.to(magnet, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.3)" });
+                    gsap.to(magnet, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
                 });
             });
 
-            // Enhanced Scroll Animations Setup
-            gsap.set('.reveal', { opacity: 1, y: 0 });
-
-            // 1. Hero Setup
+            // 1. Hero Entrance
             const heroTl = gsap.timeline();
-            heroTl.from('.fluid-hero', { opacity: 0, y: 40, duration: 1.2, ease: "power3.out", delay: 0.1 })
-                  .from('#hero p', { opacity: 0, y: 20, duration: 0.8, ease: "power2.out" }, "-=0.8")
-                  .from('#hero .flex > a, #hero .flex > button', { opacity: 0, y: 20, duration: 0.6, stagger: 0.1, ease: "back.out(1.5)" }, "-=0.6");
+            heroTl.from('.fluid-hero', { opacity: 0, y: 30, duration: 0.9, ease: "power3.out", delay: 0.05 })
+                  .from('#hero p', { opacity: 0, y: 16, duration: 0.6, stagger: 0.08, ease: "power2.out" }, "-=0.55")
+                  .from('#hero .flex > a, #hero .flex > button', { opacity: 0, y: 14, duration: 0.5, stagger: 0.08, ease: "back.out(1.4)" }, "-=0.45");
 
-            // 2. Section Staggered Animations
+            // 2. Section Scroll Animations (snappy, reliable visibility)
             gsap.utils.toArray('section:not(#hero)').forEach((section) => {
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 85%", 
-                        toggleActions: "play none none none"
-                    }
-                });
-
-                const headers = section.querySelectorAll('.tag, .fluid-h2, p.font-serif, p.leading-relaxed:not(.text-base)');
-                if (headers.length) {
-                    tl.from(headers, { opacity: 0, y: 30, duration: 0.8, stagger: 0.1, ease: "power2.out" });
-                }
-
                 const cards = section.querySelectorAll('.bento-card');
                 if (cards.length) {
-                    tl.from(cards, { opacity: 0, y: 50, scale: 0.96, duration: 0.8, stagger: 0.15, ease: "power3.out" }, "-=0.4");
+                    gsap.from(cards, {
+                        opacity: 0,
+                        y: 28,
+                        duration: 0.6,
+                        stagger: 0.08,
+                        ease: "power2.out",
+                        clearProps: "opacity,transform",
+                        scrollTrigger: {
+                            trigger: section,
+                            start: "top 92%",
+                            toggleActions: "play none none none"
+                        }
+                    });
                 }
             });
 
             // Image Lightbox Modal Logic
             const modal = document.getElementById('modal');
             const modalImg = document.getElementById('modal-img');
-            
+
             window.openModal = (src) => {
                 let safeSrc = src;
                 try {
@@ -1329,7 +1546,7 @@
                     safeSrc = encodeURI(src);
                 }
                 if (safeSrc.toLowerCase().endsWith('.pdf')) {
-                    window.open(safeSrc, '_blank');
+                    window.open(safeSrc, '_blank', 'noopener,noreferrer');
                     return;
                 }
                 modalImg.src = safeSrc;
@@ -1338,16 +1555,16 @@
                 setTimeout(() => modal.classList.add('opacity-100'), 10);
                 document.body.style.overflow = 'hidden';
             };
-            
+
             const closeModal = () => {
                 modal.classList.remove('opacity-100');
-                setTimeout(() => { 
-                    modal.classList.add('hidden'); 
-                    modal.classList.remove('flex'); 
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
                 }, 300);
                 document.body.style.overflow = 'auto';
             };
-            
+
             document.getElementById('modal-close').addEventListener('click', closeModal);
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) closeModal();
