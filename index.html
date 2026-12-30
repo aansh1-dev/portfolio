@@ -183,12 +183,14 @@
         @media print {
             @page {
                 size: A4;
-                margin: 12mm;
+                margin: 9mm 11mm;
             }
             html, body {
                 background: #FFFFFF !important;
                 overflow: visible !important;
                 height: auto !important;
+                font-size: 10.5px !important;
+                line-height: 1.34 !important;
             }
             main, nav, #cursor, #modal, .modal-overlay:not(#resume-modal-view), .no-print {
                 display: none !important;
@@ -211,6 +213,15 @@
                 border-radius: 0 !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                font-size: 10.5px !important;
+                line-height: 1.34 !important;
+            }
+            #resume-sheet section {
+                margin-bottom: 8px !important;
+            }
+            #resume-sheet header {
+                padding-bottom: 6px !important;
+                margin-bottom: 8px !important;
             }
         }
     </style>
@@ -304,14 +315,14 @@
                     <span class="tag mb-6">02 / Selected Work</span>
                     <h2 class="fluid-h2 font-serif tracking-tight">Selected Work.</h2>
                 </div>
-                <span class="tag filled hidden md:inline-flex mb-2">08 Projects</span>
+                <span class="tag filled hidden md:inline-flex mb-2">09 Projects</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 
                 <!-- Project 1: Automated AI B2B Lead Qualification Pipeline -->
                 <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="toggleLeadPipelineProject()">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
+                    <div class="flex justify-between items-start mb-12 relative z-20">
                         <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">AI Systems</span>
                         <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -320,43 +331,55 @@
                     <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
                         <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.1</p>
                         <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Automated AI B2B Lead Qualification Pipeline.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">Turns raw inbound form submissions into scored, reasoned leads with drafted outreach and real-time Hot-lead alerts.</p>
+                        <!-- Exact pointers from resume -->
+                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
+                            <li>An automated workflow (Tally to Make.com to Gemini to Google Sheets) that takes B2B demo requests and scores each lead Hot, Warm or Cold based on role and company size.</li>
+                            <li><strong class="font-semibold text-ink">Shows:</strong> ability to map a business process into automated steps and give an AI model clear instructions (prompt design).</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Project 2: Clawra -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="window.open('https://aansh1-dev.github.io/law/', '_blank')">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
-                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">App Prototype</span>
+                <!-- Project 2: Receipts -->
+                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="window.open('https://ghostreceipts.github.io/receipts', '_blank')">
+                    <div class="flex justify-between items-start mb-12 relative z-20">
+                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Prototype</span>
                         <div class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 7h8"></path><path d="M8 11h8"></path><path d="M8 15h5"></path></svg>
                         </div>
                     </div>
                     <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
                         <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.2</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Clawra.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">A legal-incident assistant that guides users through police, cybercrime, and workplace incidents with an AI-mapped rights workflow. Includes a one-tap SOS mode, an evidence vault, and a verified lawyer directory.</p>
+                        <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Receipts.</h3>
+                        <!-- Exact pointers from resume -->
+                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
+                            <li>An anonymous scorecard site where applicants check which companies pay on time or ghost, using a 5-tap, no-login flow instead of free-text reviews. Live prototype on sample data.</li>
+                            <li><strong class="font-semibold text-ink">Shows:</strong> product thinking: spotting a user problem and designing for trust through anonymity and moderation rules.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Project 3: Pocket AI Case Study -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="togglePocketProject()">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
-                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Strategy</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <!-- Project 3: Clawra -->
+                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="window.open('https://aansh1-dev.github.io/law/', '_blank')">
+                    <div class="flex justify-between items-start mb-12 relative z-20">
+                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Prototype</span>
+                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                         </div>
                     </div>
                     <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
                         <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.3</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Startup Breakdown YCW26.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">Analyzed Pocket (YC W26), a MagSafe AI note-taker. Proposed premium hardware upgrades and B2B growth channels targeting universities and professionals.</p>
+                        <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Clawra.</h3>
+                        <!-- Exact pointers from resume -->
+                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
+                            <li>A legal-incident assistant that guides users through police, cybercrime and workplace incidents with a step-by-step rights workflow, one-tap SOS, evidence vault and lawyer directory. App-style web prototype with a live demo.</li>
+                            <li><strong class="font-semibold text-ink">Shows:</strong> ability to turn a vague, high-stress problem into a clear user journey and decide which features matter most.</li>
+                        </ul>
                     </div>
                 </div>
                 
                 <!-- Project 4: Power BI Dashboard -->
                 <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="if(!event.target.closest('a')) openModal('https://i.postimg.cc/KvZDdG7T/Screenshot-2026-12-13-153223.png')">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
+                    <div class="flex justify-between items-start mb-12 relative z-20">
                         <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Data Analytics</span>
                         
                         <!-- Dual Icon Actions -->
@@ -372,67 +395,98 @@
                     <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
                         <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.4</p>
                         <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Power BI Dashboard.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">Built an interactive dashboard on a Microsoft sample sales dataset — tracked ₹127M+ gross sales across products, segments, and regions. Found Paseo drove ~44% of total sales alone, and profit declined steadily from October through March.</p>
+                        <!-- Exact pointers from resume -->
+                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
+                            <li>An interactive dashboard tracking Rs 127M+ gross sales across products, customer segments and regions.</li>
+                            <li><strong class="font-semibold text-ink">Shows:</strong> ability to turn raw data into findings: one product (Paseo) drove about 44% of sales and profit declined from October to March.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Project 5: Mamaearth Case Study -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="toggleMamaearthProject()">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
-                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Brand Strategy</span>
+                <!-- Project 5: Swiggy Audit -->
+                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="toggleSwiggyProject()">
+                    <div class="flex justify-between items-start mb-12 relative z-20">
+                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Pricing Audit</span>
                         <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </div>
                     </div>
                     <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
                         <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.5</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Mamaearth Turnaround.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">Analyzed the post-IPO crash caused by broken brand trust and over-expansion. Proposed a strategic fix focusing on SKU rationalization and verifiable transparency.</p>
+                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Swiggy vs Zomato Audit.</h3>
+                        <!-- Exact pointers from resume -->
+                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
+                            <li>Swiggy vs Zomato checkout audit (13 breakpoints, fees raised final price 15 to 40%).</li>
+                            <li><strong class="font-semibold text-ink">Shows:</strong> structured analysis of real companies: finding the problem, benchmarking, and proposing fixes.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Project 6: Swiggy Audit -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="toggleSwiggyProject()">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
-                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Pricing Audit</span>
+                <!-- Project 6: Pocket AI Case Study -->
+                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="togglePocketProject()">
+                    <div class="flex justify-between items-start mb-12 relative z-20">
+                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Product Strategy</span>
                         <div class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </div>
                     </div>
                     <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
                         <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.6</p>
-                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Swiggy vs Zomato Audit.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">Exposing undisclosed charges and pricing transparency differences through a documented checkout flow audit across 13 breakpoints.</p>
+                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Startup Breakdown YCW26.</h3>
+                        <!-- Exact pointers from resume -->
+                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
+                            <li>Pocket AI (YC W26) pricing and growth ideas.</li>
+                            <li><strong class="font-semibold text-ink">Shows:</strong> structured analysis of real companies: finding the problem, benchmarking, and proposing fixes.</li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Project 7: Wise Clone -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none view-btn min-h-[400px]" data-img="https://i.postimg.cc/qR51p9pZ/FIGMA.png">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
-                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">UI Prototype</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                <!-- Project 7: Mamaearth Case Study -->
+                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none min-h-[400px]" onclick="toggleMamaearthProject()">
+                    <div class="flex justify-between items-start mb-12 relative z-20">
+                        <span class="tag bg-surface border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">Brand Strategy</span>
+                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:-rotate-45 group-hover:scale-110 shadow-sm group-hover:shadow-md">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </div>
                     </div>
                     <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
                         <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.7</p>
+                        <h3 class="text-4xl font-serif mb-4 group-hover:text-accent transition-colors duration-300">Mamaearth Turnaround.</h3>
+                        <!-- Exact pointers from resume -->
+                        <ul class="list-disc pl-5 space-y-2.5 text-inkMuted text-sm md:text-[15px] leading-relaxed transition-colors duration-300 group-hover:text-ink">
+                            <li>Mamaearth's post-IPO decline with a SKU and transparency fix.</li>
+                            <li><strong class="font-semibold text-ink">Shows:</strong> structured analysis of real companies: finding the problem, benchmarking, and proposing fixes.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project 8: Wise Clone -->
+                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none view-btn min-h-[400px]" data-img="https://i.postimg.cc/qR51p9pZ/FIGMA.png">
+                    <div class="flex justify-between items-start mb-16 relative z-20">
+                        <span class="tag bg-surfaceAlt border-none group-hover:bg-ink group-hover:text-[#F4F1ED] transition-colors duration-300">UI Prototype</span>
+                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </div>
+                    </div>
+                    <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
+                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.8</p>
                         <h3 class="text-4xl font-serif mb-4 group-hover:text-ink transition-colors duration-300">Wise Clone Design.</h3>
                         <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">Designed a 3-screen onboarding flow for a banking app (Wise-inspired) — login, account creation, and OTP verification — focused on a fast, minimal-friction sign-up experience.</p>
                     </div>
                 </div>
 
-                <!-- Project 8: Interactive Portfolio -->
-                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surface border-none min-h-[400px]" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                    <div class="flex justify-between items-start mb-16 relative z-20">
-                        <span class="tag bg-surfaceAlt border-none transition-colors duration-300 group-hover:bg-ink group-hover:text-[#F4F1ED]">Prompt Engineering</span>
-                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surfaceAlt flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
+                <!-- Project 9: Interactive Portfolio -->
+                <div class="bento-card interactive cursor-pointer group flex flex-col bg-surfaceAlt border-none md:col-span-2 min-h-[300px]" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="flex justify-between items-start mb-12 relative z-20">
+                        <span class="tag bg-surface border-none transition-colors duration-300 group-hover:bg-ink group-hover:text-[#F4F1ED]">Prompt Engineering</span>
+                        <div class="w-12 h-12 rounded-full border border-ink/10 bg-surface flex items-center justify-center group-hover:bg-ink group-hover:text-[#F4F1ED] transition-all duration-500 group-hover:scale-110 shadow-sm group-hover:shadow-md">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                         </div>
                     </div>
                     <div class="transition-transform duration-500 ease-out group-hover:translate-x-2">
-                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.8</p>
+                        <p class="font-mono text-xs text-ink/50 uppercase tracking-widest mb-4 transition-colors group-hover:text-ink/80">03.9</p>
                         <h3 class="text-4xl font-serif mb-4 transition-colors duration-300 group-hover:text-ink">Interactive Portfolio.</h3>
-                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink">Designed and built this site through iterative AI-assisted development — refining structure, layout, and content through repeated prompting to reach a deployed, responsive final product.</p>
+                        <p class="text-inkMuted text-base leading-relaxed transition-colors duration-300 group-hover:text-ink max-w-3xl">Designed and built this site through iterative AI-assisted development — refining structure, layout, and content through repeated prompting to reach a deployed, responsive final product.</p>
                     </div>
                 </div>
 
@@ -740,7 +794,7 @@
                         <div class="pt-8 border-t border-white/10">
                             <p class="font-mono text-xs uppercase tracking-widest text-base/50 mb-2">Secondary Education</p>
                             <h3 class="text-2xl font-serif mb-2">ICSE Board Examination</h3>
-                            <p class="text-base/80 text-lg">90% Aggregate Score</p>
+                            <p class="text-base/80 text-lg">85% Aggregate Score</p>
                         </div>
                     </div>
                 </div>
@@ -1036,14 +1090,11 @@
             </div>
 
             <!-- Resume Paper Sheet -->
-            <div id="resume-sheet" class="bg-white text-[#1A1A1A] rounded-[2rem] p-8 md:p-14 shadow-2xl border border-black/5 font-sans text-[13.5px] leading-relaxed">
+            <div id="resume-sheet" class="bg-white text-[#1A1A1A] rounded-[2rem] p-8 md:p-12 shadow-2xl border border-black/5 font-sans text-[13px] leading-snug">
                 <!-- Header -->
-                <header class="border-b-2 border-[#1A1A1A] pb-4 mb-6 text-center">
-                    <h2 class="text-2xl md:text-3xl font-bold tracking-[0.12em] uppercase text-[#1A1A1A] mb-1">Aansh Gupta</h2>
-                    <p class="text-xs md:text-[13.5px] font-semibold text-[#333333] mb-2">
-                        Product Management | Business Analysis | Founder's Office
-                    </p>
-                    <p class="text-xs md:text-[13px] text-[#444444] flex flex-wrap justify-center items-center gap-x-2 gap-y-1">
+                <header class="border-b-2 border-[#1A1A1A] pb-3 mb-4 text-center">
+                    <h2 class="text-2xl md:text-3xl font-bold tracking-[0.12em] uppercase text-[#1A1A1A] mb-1.5">Aansh Gupta</h2>
+                    <p class="text-xs md:text-[12.5px] text-[#444444] flex flex-wrap justify-center items-center gap-x-2 gap-y-1">
                         <span>Dombivli, Maharashtra, India</span>
                         <span>|</span>
                         <a href="mailto:aanshg2007@gmail.com" class="hover:underline text-[#1A1A1A]">aanshg2007@gmail.com</a>
@@ -1055,77 +1106,86 @@
                 </header>
 
                 <!-- Summary -->
-                <section class="mb-6">
-                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2.5">Summary</h3>
+                <section class="mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2">Summary</h3>
                     <p class="text-[#2A2A2A]">
-                        BMS student (Marketing specialization) at K.P.B. Hinduja College, building toward Product, Business Analysis and Founder's Office roles. Builds working prototypes and no-code AI workflows, and turns data into decisions through dashboards and product teardowns.
+                        BMS student (Marketing specialization) at K.P.B. Hinduja College. Builds working prototypes and no-code AI workflows, and turns data into decisions through dashboards and product teardowns.
                     </p>
                 </section>
 
                 <!-- Skills -->
-                <section class="mb-6">
-                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2.5">Skills</h3>
-                    <div class="space-y-1.5 text-[#2A2A2A]">
+                <section class="mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2">Skills</h3>
+                    <div class="space-y-1 text-[#2A2A2A]">
                         <p><strong class="text-[#1A1A1A]">Product:</strong> Product teardowns, user flow analysis, competitive benchmarking, UI/AI prototyping</p>
-                        <p><strong class="text-[#1A1A1A]">Automation &amp; AI:</strong> No-code AI workflow automation (Make.com, Gemini API), prompt engineering, JSON</p>
+                        <p><strong class="text-[#1A1A1A]">Automation &amp; AI:</strong> No-code AI workflow automation (Make.com, Gemini API), prompt engineering</p>
                         <p><strong class="text-[#1A1A1A]">Data &amp; Tools:</strong> Power BI, MS Excel, Google Sheets, Tally, GitHub Pages</p>
                     </div>
                 </section>
 
                 <!-- Projects & Proof of Work -->
-                <section class="mb-6">
-                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-3">Projects &amp; Proof of Work</h3>
-                    <div class="space-y-4">
+                <section class="mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2.5">Projects &amp; Proof of Work</h3>
+                    <div class="space-y-3">
                         <div>
-                            <p class="font-bold text-[#1A1A1A] mb-1">
-                                AI B2B Lead Qualification Pipeline <span class="font-normal text-[#555555]">| Tally, Make.com, Gemini API, Google Sheets</span>
+                            <p class="font-bold text-[#1A1A1A] mb-0.5">
+                                AI B2B Lead Qualification Pipeline <span class="font-normal text-[#555555]">| Tally, Make.com, Gemini API</span>
                             </p>
-                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
-                                <li>Built an automated workflow (Tally to Make.com to Gemini to Google Sheets) that captures B2B demo requests and scores each lead Hot, Warm or Cold using role and company size.</li>
-                                <li>Generated a one-sentence rationale and a two-sentence outreach draft per lead. Routed only Hot leads to instant Gmail alerts and logged every submission in a tracker.</li>
-                                <li>Added error handling for API rate spikes (503) and malformed JSON responses.</li>
+                            <ul class="list-disc pl-5 space-y-0.5 text-[#2A2A2A]">
+                                <li>An automated workflow (Tally to Make.com to Gemini to Google Sheets) that takes B2B demo requests and scores each lead Hot, Warm or Cold based on role and company size.</li>
+                                <li><strong class="text-[#1A1A1A]">Shows:</strong> ability to map a business process into automated steps and give an AI model clear instructions (prompt design).</li>
                             </ul>
                         </div>
 
                         <div>
-                            <p class="font-bold text-[#1A1A1A] mb-1">
+                            <p class="font-bold text-[#1A1A1A] mb-0.5">
+                                Receipts: Anonymous Company Scorecards <span class="font-normal text-[#555555]">| Product Prototype |</span>
+                                <a href="https://ghostreceipts.github.io/receipts" target="_blank" rel="noopener noreferrer" class="font-normal underline text-[#1A1A1A]">ghostreceipts.github.io/receipts</a>
+                            </p>
+                            <ul class="list-disc pl-5 space-y-0.5 text-[#2A2A2A]">
+                                <li>An anonymous scorecard site where applicants check which companies pay on time or ghost, using a 5-tap, no-login flow instead of free-text reviews. Live prototype on sample data.</li>
+                                <li><strong class="text-[#1A1A1A]">Shows:</strong> product thinking: spotting a user problem and designing for trust through anonymity and moderation rules.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-[#1A1A1A] mb-0.5">
+                                Clawra: Legal-Incident Assistant <span class="font-normal text-[#555555]">| Product Prototype |</span>
+                                <a href="https://aansh1-dev.github.io/law" target="_blank" rel="noopener noreferrer" class="font-normal underline text-[#1A1A1A]">aansh1-dev.github.io/law</a>
+                            </p>
+                            <ul class="list-disc pl-5 space-y-0.5 text-[#2A2A2A]">
+                                <li>A legal-incident assistant that guides users through police, cybercrime and workplace incidents with a step-by-step rights workflow, one-tap SOS, evidence vault and lawyer directory. App-style web prototype with a live demo.</li>
+                                <li><strong class="text-[#1A1A1A]">Shows:</strong> ability to turn a vague, high-stress problem into a clear user journey and decide which features matter most.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-[#1A1A1A] mb-0.5">
                                 Sales &amp; Profitability Dashboard <span class="font-normal text-[#555555]">| Power BI (Microsoft sample dataset) |</span>
                                 <a href="https://aansh-pwrbi.tiiny.site/" target="_blank" rel="noopener noreferrer" class="font-normal underline text-[#1A1A1A]">aansh-pwrbi.tiiny.site</a>
                             </p>
-                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
-                                <li>Built an interactive dashboard tracking Rs 127M+ gross sales across products, customer segments and regions.</li>
-                                <li>Found one product (Paseo) drove about 44% of total sales and profit declined steadily from October to March, flagging dependency and margin risk.</li>
+                            <ul class="list-disc pl-5 space-y-0.5 text-[#2A2A2A]">
+                                <li>An interactive dashboard tracking Rs 127M+ gross sales across products, customer segments and regions.</li>
+                                <li><strong class="text-[#1A1A1A]">Shows:</strong> ability to turn raw data into findings: one product (Paseo) drove about 44% of sales and profit declined from October to March.</li>
                             </ul>
                         </div>
 
                         <div>
-                            <p class="font-bold text-[#1A1A1A] mb-1">
-                                Clawra: Legal-Incident Assistant <span class="font-normal text-[#555555]">| UI &amp; AI Prototype |</span>
-                                <a href="https://aansh1-dev.github.io/law" target="_blank" rel="noopener noreferrer" class="font-normal underline text-[#1A1A1A]">aansh1-dev.github.io/law</a>
-                            </p>
-                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
-                                <li>Built and published a working prototype (HTML/CSS, AI-assisted) guiding users through police, cybercrime and workplace incidents with a step-by-step legal-rights workflow.</li>
-                                <li>Designed the user journey for high-stress situations around three features: one-tap SOS mode, evidence vault, and lawyer directory.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <p class="font-bold text-[#1A1A1A] mb-1">
+                            <p class="font-bold text-[#1A1A1A] mb-0.5">
                                 Product &amp; Business Teardowns <span class="font-normal text-[#555555]">| Portfolio Case Studies</span>
                             </p>
-                            <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
-                                <li><strong class="text-[#1A1A1A]">Swiggy vs Zomato:</strong> audited both checkout flows across 13 breakpoints; platform, packaging and tax charges raised final order value 15 to 40% above menu prices. Proposed 4 UX fixes.</li>
-                                <li><strong class="text-[#1A1A1A]">Pocket AI (YC W26):</strong> analyzed its lifetime-core plus Pro pricing against software-only note-takers; proposed 3 product upgrades and 3 growth channels.</li>
-                                <li><strong class="text-[#1A1A1A]">Mamaearth (Honasa):</strong> diagnosed post-IPO decline across brand trust, SKU bloat and rising CAC; proposed SKU rationalization and batch-level transparency.</li>
+                            <ul class="list-disc pl-5 space-y-0.5 text-[#2A2A2A]">
+                                <li>Three case studies: Swiggy vs Zomato checkout audit (13 breakpoints, fees raised final price 15 to 40%), Pocket AI (YC W26) pricing and growth ideas, and Mamaearth's post-IPO decline with a SKU and transparency fix.</li>
+                                <li><strong class="text-[#1A1A1A]">Shows:</strong> structured analysis of real companies: finding the problem, benchmarking, and proposing fixes.</li>
                             </ul>
                         </div>
                     </div>
                 </section>
 
                 <!-- Leadership & Campus Work -->
-                <section class="mb-6">
-                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-3">Leadership &amp; Campus Work</h3>
-                    <div class="space-y-3">
+                <section class="mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2">Leadership &amp; Campus Work</h3>
+                    <div class="space-y-2">
                         <div>
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
                                 <p class="font-bold text-[#1A1A1A]">ITC Ltd. Business Case <span class="font-normal text-[#555555]">| Team Project, K.P.B. Hinduja College</span></p>
@@ -1159,24 +1219,29 @@
                 </section>
 
                 <!-- Education -->
-                <section class="mb-6">
-                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-3">Education</h3>
+                <section class="mb-4">
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2">Education</h3>
                     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
                         <p class="font-bold text-[#1A1A1A]">K.P.B. Hinduja College of Commerce, Worli, Mumbai</p>
                         <span class="text-xs font-medium text-[#555555]">Expected 2028</span>
                     </div>
-                    <p class="italic text-[#333333] mb-1.5">Bachelor of Management Studies (BMS), Specialization: Marketing</p>
-                    <ul class="list-disc pl-5 space-y-1 text-[#2A2A2A]">
-                        <li>CGPA: 8.10 (Year 1) | MAH-CET: 97.6 percentile (Top 1.5% nationally) | ICSE Board: 85% aggregate</li>
+                    <p class="italic text-[#333333] mb-1">Bachelor of Management Studies (BMS), Specialization: Marketing</p>
+                    <ul class="list-disc pl-5 text-[#2A2A2A]">
+                        <li>CGPA: 8.10 (Year 1) | MAH-CET: 97.6 percentile | ICSE Board: 85% aggregate</li>
                     </ul>
                 </section>
 
                 <!-- Certifications -->
                 <section>
-                    <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2.5">Certifications</h3>
-                    <p class="text-[#2A2A2A]">
-                        Siemens Project Manager Job Simulation, Forage | Product Management Job Simulation, Forage | Google Digital Marketing Certificate | Digital Marketing for CXOs, Simplilearn | Critical Thinking in the AI Era, HP | Gemini Certified University Student, Google
-                    </p>
+                    <h3 class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#1A1A1A] border-b border-black/15 pb-1 mb-2">Certifications</h3>
+                    <ul class="cert-grid grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0.5 list-disc pl-5 text-[#2A2A2A]">
+                        <li>Siemens Project Manager Job Simulation, Forage</li>
+                        <li>Digital Marketing for CXOs, Simplilearn</li>
+                        <li>Product Management Job Simulation, Forage</li>
+                        <li>Critical Thinking in the AI Era, HP</li>
+                        <li>Google Digital Marketing Certificate, Google</li>
+                        <li>Gemini Certified University Student, Google</li>
+                    </ul>
                 </section>
             </div>
         </div>
@@ -1315,7 +1380,7 @@
             window.toggleLeadPipelineProject = () => toggleOverlay('lead-pipeline-project-view');
             window.toggleResumeModal = () => toggleOverlay('resume-modal-view');
 
-            // Print / Save Resume as PDF (opens clean A4 print view with fallback)
+            // Print / Save Resume as PDF (opens clean single-page A4 print view with fallback)
             window.printResume = () => {
                 const sheet = document.getElementById('resume-sheet');
                 if (!sheet) return;
@@ -1330,24 +1395,27 @@
     <meta charset="UTF-8">
     <title>Aansh Gupta — Resume</title>
     <style>
-        @page { size: A4; margin: 12mm; }
+        @page { size: A4; margin: 9mm 11mm; }
         * { box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; color: #1A1A1A; background: #FFFFFF; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.48; }
-        header { border-bottom: 2px solid #1A1A1A; padding-bottom: 10px; margin-bottom: 14px; text-align: center; }
-        h2 { font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 4px 0; }
-        h3 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; border-bottom: 1px solid #D4D4D4; padding-bottom: 3px; margin: 14px 0 8px 0; }
-        p { margin: 0 0 5px 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; color: #1A1A1A; background: #FFFFFF; margin: 0; padding: 0; font-size: 10.5px; line-height: 1.34; }
+        header { border-bottom: 2px solid #1A1A1A; padding-bottom: 6px; margin-bottom: 8px; text-align: center; }
+        h2 { font-size: 19px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 3px 0; }
+        h3 { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; border-bottom: 1px solid #D4D4D4; padding-bottom: 2px; margin: 9px 0 4px 0; }
+        section { margin-bottom: 7px; }
+        p { margin: 0 0 3px 0; }
         a { color: #1A1A1A; text-decoration: none; }
-        ul { margin: 3px 0 8px 0; padding-left: 18px; }
-        li { margin-bottom: 3px; }
+        ul { margin: 2px 0 4px 0; padding-left: 16px; }
+        li { margin-bottom: 1.5px; }
         .flex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
-        header .flex { justify-content: center; font-size: 11.5px; color: #444444; }
+        header .flex { justify-content: center; font-size: 10px; color: #444444; }
         .italic { font-style: italic; color: #333333; }
         .font-bold { font-weight: 700; }
         .font-normal { font-weight: 400; color: #555555; }
         .underline { text-decoration: underline; }
-        .space-y-4 > div { margin-bottom: 10px; }
-        .space-y-3 > div { margin-bottom: 8px; }
+        .space-y-3 > div { margin-bottom: 6px; }
+        .space-y-2 > div { margin-bottom: 5px; }
+        .space-y-1 > p { margin-bottom: 2px; }
+        .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
     </style>
 </head>
 <body>${sheet.innerHTML}</body>
